@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-labelledby="title">
+  <title id="title">Storytelling Intelligence</title>
+  <g transform="translate(600 600) scale(0.874032) translate(-600 -600)">
+    <g transform="rotate(-9 600 600)">
+      <rect x="0" y="0" width="1200" height="1200" rx="19" fill="#192344" stroke="none" stroke-width="0"/>
+      <rect x="48" y="48" width="1104" height="1104" rx="0" fill="none" stroke="#F5B84B" stroke-width="20"/>
+    </g>
+    <g transform="translate(139.4 69) scale(0.781)">
+      <path fill="#F5B84B" d="M254 747L254 614H212L338 406L463 614H418V665L479 636V475H427L582 232V128C661 81 714 183 820 122C747 276 665 177 617 214V232L773 475H721V636L782 665V614H737L862 406L988 614H946V747C816 748 716 783 665 819V736Q665 690 600 652Q535 690 535 736V819C484 783 384 748 254 747Z"/>
+      <path fill="#192344" d="M314 708V665Q314 647 338 636Q362 647 362 665V708ZM838 708V665Q838 647 862 636Q886 647 886 665V708Z"/>
+      <g transform="translate(600 530) scale(0.73)">
+      <path fill="#192344" d="M0 -100L65 0 0 100 -65 0Z"/>
+      </g>
+      <g transform="translate(218 359) scale(0.6 0.8)">
+      <path fill="#FFF6DF" d="M0 -100C10 -30 24 -12 100 0C24 12 10 30 0 100C-10 30 -24 12 -100 0C-24 -12 -10 -30 0 -100Z"/>
+      </g>
+      <g transform="translate(921 291) scale(0.51 0.68)">
+      <path fill="#FFF6DF" d="M0 -100C10 -30 24 -12 100 0C24 12 10 30 0 100C-10 30 -24 12 -100 0C-24 -12 -10 -30 0 -100Z"/>
+      </g>
+      <g transform="translate(1000 431) scale(0.255 0.34)">
+      <path fill="#F5B84B" d="M0 -100C10 -30 24 -12 100 0C24 12 10 30 0 100C-10 30 -24 12 -100 0C-24 -12 -10 -30 0 -100Z"/>
+      </g>
+      <path fill="#F5B84B" d="M39 1067L64 990C264 919 455 958 600 1076C745 958 936 919 1136 990L1161 1067C954 1015 768 1023 600 1160C432 1023 246 1015 39 1067Z"/>
+      <path fill="#FFF6DF" d="M84 946L132 804C283 771 460 800 600 926C740 800 917 771 1068 804L1116 946C914 892 731 926 600 1037C469 926 286 892 84 946Z"/>
+    </g>
+  </g>
+</svg>

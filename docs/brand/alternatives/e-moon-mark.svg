@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-labelledby="title">
+  <title id="title">Storytelling Intelligence</title>
+  <g transform="translate(600 600) scale(0.874032) translate(-600 -600)">
+    <g transform="rotate(-9 600 600)">
+      <rect x="0" y="0" width="1200" height="1200" rx="19" fill="#192344" stroke="none" stroke-width="0"/>
+      <rect x="48" y="48" width="1104" height="1104" rx="0" fill="none" stroke="#F5B84B" stroke-width="20"/>
+    </g>
+    <g transform="translate(139.4 69) scale(0.781)">
+      <circle fill="#F5B84B" cx="600" cy="621" r="482"/>
+      <path fill="#192344" d="M59 656Q225 623 400 715V862L42 886ZM1141 610Q965 584 804 727V864L1155 894Z"/>
+      <g transform="translate(0 -51)">
+      <path fill="#192344" d="M209 538Q339 574 555 392L580 361L600 293L620 361L645 392Q861 574 991 538Q920 597 784 604H416Q280 597 209 538Z"/>
+      <rect fill="#192344" x="378" y="580" width="59" height="280" rx="0"/>
+      <rect fill="#192344" x="763" y="580" width="59" height="280" rx="0"/>
+      <rect fill="#192344" x="414" y="622" width="372" height="30" rx="0"/>
+      <path fill="#192344" d="M414 639L521 639L419 741ZM786 639L679 639L781 741Z"/>
+      </g>
+      <path fill="#192344" d="M35 938Q600 515 1165 938L1115 1200H85Z"/>
+      <path fill="#FFF6DF" d="M100 926Q600 599 1100 926Q600 734 100 926Z"/>
+      <path fill="#F5B84B" d="M316 964Q597 837 888 964Q634 927 316 964ZM315 1028Q514 990 914 1007Q707 1031 315 1028ZM429 1082Q548 1059 797 1077Q691 1110 429 1082ZM521 1140Q605 1125 705 1138Q599 1173 521 1140Z"/>
+      <g transform="translate(371 349) scale(0.78125)">
+      <path fill="#192344" d="M-80 -18Q-38 -26 0 0Q22 -34 80 -38Q32 -17 5 34Q-34 -6 -80 -18Z"/>
+      </g>
+      <g transform="translate(469 256) scale(0.475)">
+      <path fill="#192344" d="M-80 -18Q-38 -26 0 0Q22 -34 80 -38Q32 -17 5 34Q-34 -6 -80 -18Z"/>
+      </g>
+    </g>
+  </g>
+</svg>

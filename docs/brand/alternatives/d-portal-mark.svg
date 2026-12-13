@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-labelledby="title">
+  <title id="title">Storytelling Intelligence</title>
+  <g transform="translate(600 600) scale(0.874032) translate(-600 -600)">
+    <g transform="rotate(-9 600 600)">
+      <rect x="0" y="0" width="1200" height="1200" rx="19" fill="#192344" stroke="none" stroke-width="0"/>
+      <rect x="48" y="48" width="1104" height="1104" rx="0" fill="none" stroke="#F5B84B" stroke-width="20"/>
+    </g>
+    <g transform="translate(139.4 69) scale(0.781)">
+      <path fill="#F5B84B" d="M600 127L1134 417L970 506L600 305L230 506L66 417Z"/>
+      <path fill="#F5B84B" d="M66 477L219 560V806L374 890V1067L66 900Z"/>
+      <g transform="translate(1200 0) scale(-1 1)">
+      <path fill="#F5B84B" d="M66 477L219 560V806L374 890V1067L66 900Z"/>
+      </g>
+      <path fill="#FFF6DF" d="M447 596L745 434V739L447 901Z"/>
+      <g transform="translate(596 667) scale(0.645 0.86)">
+      <path fill="#192344" d="M0 -100C10 -30 24 -12 100 0C24 12 10 30 0 100C-10 30 -24 12 -100 0C-24 -12 -10 -30 0 -100Z"/>
+      </g>
+      <path fill="#F5B84B" d="M433 962L748 791L823 832L508 1003ZM457 1082L688 957L785 1009L554 1135Z"/>
+    </g>
+  </g>
+</svg>

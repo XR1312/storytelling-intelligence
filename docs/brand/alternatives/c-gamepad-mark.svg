@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-labelledby="title">
+  <title id="title">Storytelling Intelligence</title>
+  <g transform="translate(600 600) scale(0.874032) translate(-600 -600)">
+    <g transform="rotate(-9 600 600)">
+      <rect x="0" y="0" width="1200" height="1200" rx="19" fill="#192344" stroke="none" stroke-width="0"/>
+      <rect x="48" y="48" width="1104" height="1104" rx="0" fill="none" stroke="#F5B84B" stroke-width="20"/>
+    </g>
+    <g transform="translate(139.4 69) scale(0.781)">
+      <path fill="#F5B84B" d="M575 423Q418 329 278 354C183 372 154 422 134 538L79 813Q335 710 575 834Z"/>
+      <g transform="translate(1200 0) scale(-1 1)">
+      <path fill="#F5B84B" d="M575 423Q418 329 278 354C183 372 154 422 134 538L79 813Q335 710 575 834Z"/>
+      </g>
+      <path fill="#F5B84B" d="M64 889L54 939C32 1084 183 1159 277 1040L388 895Z"/>
+      <g transform="translate(1200 0) scale(-1 1)">
+      <path fill="#F5B84B" d="M64 889L54 939C32 1084 183 1159 277 1040L388 895Z"/>
+      </g>
+      <path fill="#FFF6DF" d="M67 871Q368 751 600 904Q832 751 1133 871L1147 944Q826 844 600 1001Q374 844 53 944Z"/>
+      <path fill="#192344" d="M317 460H392V539H470V614H392V692H317V614H239V539H317Z"/>
+      <circle fill="#192344" cx="844" cy="482" r="42"/>
+      <circle fill="#192344" cx="844" cy="670" r="42"/>
+      <circle fill="#192344" cx="750" cy="576" r="42"/>
+      <circle fill="#192344" cx="938" cy="576" r="42"/>
+      <g transform="translate(600 234) scale(0.9 1.2)">
+      <path fill="#F5B84B" d="M0 -100C10 -30 24 -12 100 0C24 12 10 30 0 100C-10 30 -24 12 -100 0C-24 -12 -10 -30 0 -100Z"/>
+      </g>
+      <g transform="translate(433 226) scale(0.345 0.46)">
+      <path fill="#FFF6DF" d="M0 -100C10 -30 24 -12 100 0C24 12 10 30 0 100C-10 30 -24 12 -100 0C-24 -12 -10 -30 0 -100Z"/>
+      </g>
+      <g transform="translate(767 226) scale(0.345 0.46)">
+      <path fill="#FFF6DF" d="M0 -100C10 -30 24 -12 100 0C24 12 10 30 0 100C-10 30 -24 12 -100 0C-24 -12 -10 -30 0 -100Z"/>
+      </g>
+    </g>
+  </g>
+</svg>
