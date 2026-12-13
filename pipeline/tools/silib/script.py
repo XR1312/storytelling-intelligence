@@ -440,6 +440,24 @@ def lint(story, beats=None):
         if b.get("type") in ("Move", "Teleport") and b.get("actor") not in (player, "player") and b.get("target") in reach:
             out.append("WARN %s: %s goes to '%s', which is also where the player is sent (WaitReach): they would stand inside each other; "
                        "give the character a marker of its own next to it" % (name, b.get("actor"), b.get("target")))
+    # a character sent ahead with wait=false may still be on its way when the player arrives: it must be put on its
+    # mark (a Move that waits) before it turns and talks, or the shot is framed on wherever it happens to be
+    ahead, passed = {}, set()
+    for name, b, _ in beats:
+        t, a = b.get("type"), b.get("actor")
+        if t == "Move" and b.get("wait") is False:
+            ahead[a] = (name, b.get("target"))
+            passed.discard(a)
+        elif t in ("Move", "Teleport", "Hide"):
+            ahead.pop(a, None)
+            passed.discard(a)
+        elif t in ("WaitReach", "WaitInteract"):
+            passed |= set(ahead)
+        elif t in ("Say", "Face", "Gesture") and a in passed:
+            out.append("WARN %s: %s was sent ahead with wait=false (%s) and the player's arrival does not wait for it; put a Move to '%s' "
+                       "without wait=false before this beat, so it stands on its mark when it turns and talks" % (name, a, ahead[a][0], ahead[a][1]))
+            passed.discard(a)
+            ahead.pop(a, None)
     seen = {}
     for c in story.get("characters", []):
         if c.get("at"):

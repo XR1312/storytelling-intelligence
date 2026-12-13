@@ -126,6 +126,31 @@ s.set_editor_property("bThrottleCPUWhenNotForeground", %s)
 old
 """
 
+# ... and to three frames per second when all its windows are minimised, whatever the setting above says. A story played
+# at 3 fps looks like a soft lock (a six-second line takes minutes). So: a minimised editor window is put back - behind
+# all other windows and without taking the keyboard focus (Windows only; elsewhere the frame rate check below reports it).
+UNMINIMISE = r"""
+import ctypes, os, sys
+n = 0
+if sys.platform == "win32":
+    u = ctypes.windll.user32
+    pid = os.getpid()
+    found = []
+    def each(hwnd, _):
+        p = ctypes.c_ulong()
+        u.GetWindowThreadProcessId(hwnd, ctypes.byref(p))
+        if p.value == pid and u.IsWindowVisible(hwnd) and u.IsIconic(hwnd):
+            found.append(hwnd)
+        return True
+    u.EnumWindows(ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)(each), 0)
+    for hwnd in found:
+        u.ShowWindow(ctypes.c_void_p(hwnd), 4)                                        # SW_SHOWNOACTIVATE
+        u.SetWindowPos(ctypes.c_void_p(hwnd), ctypes.c_void_p(1), 0, 0, 0, 0, 0x0013)   # HWND_BOTTOM, no move / size / activate
+    n = len(found)
+n
+"""
+FRAMES = "import unreal\nint(unreal.SystemLibrary.get_frame_count())"
+
 
 class LogTail:
     """Follows the editor's log. Reading the log *file* costs the game nothing; asking the editor for log entries
@@ -183,6 +208,12 @@ def _stamp(line):
 
 def run(out_dir, port=8000, timeout=300.0, speed=1.0, shots=True, res=1280, start=None, log=print):
     os.makedirs(out_dir, exist_ok=True)
+    if shots:
+        # screenshots of an earlier run would mix with the new ones (row names shift when the script changes);
+        # only files this module names itself are removed
+        for f in os.listdir(out_dir):
+            if re.match(r"^(\d{3}_.*|zzz_final|_sheet\d+)\.png$", f):
+                os.remove(os.path.join(out_dir, f))
     c = UEMcp(port=port)
     c.call(APP, "StopPIE", {})
     marker = "SI_QA_MARK_" + uuid.uuid4().hex[:10]
@@ -197,6 +228,10 @@ def run(out_dir, port=8000, timeout=300.0, speed=1.0, shots=True, res=1280, star
         log("note: this level was saved with the autopilot switched on (an interrupted playtest?); it is switched off after this run")
     tail = LogTail(c, marker)
     throttle, terr = c.py(THROTTLE % "False")
+    woke, werr = c.py(UNMINIMISE)
+    if not werr and str(woke).isdigit() and int(woke) > 0:
+        log("note: the editor window was minimised (Unreal then runs at 3 frames per second); it was put back behind the other windows")
+        time.sleep(1.0)
     report = None
     try:
         report = _play(c, out_dir, timeout, speed, shots, res, tail, log)
@@ -249,6 +284,17 @@ def _play(c, out_dir, timeout, speed, shots, res, tail, log):
         raise RuntimeError("no PIE world appeared")
     setup, err = c.py(PIE_SETUP % {"speed": speed})
     log("PIE started:", setup, "| log:", "file" if tail.path else "mcp")
+    f0, e0 = c.py(FRAMES)
+    t0 = time.time()
+    time.sleep(1.5)
+    f1, e1 = c.py(FRAMES)
+    try:
+        fps = (int(f1) - int(f0)) / max(time.time() - t0, 1e-3)
+    except (TypeError, ValueError):
+        fps = None
+    if fps is not None and fps < 8.0:
+        raise RuntimeError("the editor renders only %.1f frames per second, a playtest would look like a soft lock. Unreal throttles "
+                           "itself when its window is minimised or the screen is locked: restore the editor window and run again" % fps)
 
     def capture(name):
         v, imgs, err = c.call(SC, "CaptureGameViewport", {"world": world, "maxResolution": res})

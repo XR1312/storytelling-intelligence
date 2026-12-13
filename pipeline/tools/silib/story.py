@@ -206,8 +206,12 @@ def step_chars(st, ed, force=False, only=None, do_import=True, log=print):
             spec["source"] = chars.fetch(src[4:], log=log)
         elif src and not os.path.isabs(src):
             spec["source"] = os.path.join(base, src)
+        if not os.path.exists(str(spec.get("source", ""))):
+            raise StoryError("character '%s': the source model %s is missing. A model the author supplied is not part of the release "
+                             "package: put the file there, or point \"source\" in %s at another model" % (model, os.path.normpath(str(spec.get("source", ""))), f))
         spec["out"] = st.path("chars", model)
         spec.setdefault("max_tris", q["character"]["max_tris"])
+        spec.setdefault("max_texture", q["character"]["texture"])
         stamp = _stamp(json.dumps(spec, sort_keys=True, ensure_ascii=False), _mtime(chars.REBIND), _mtime(spec["source"]), do_import)
         sf = st.path("chars", model, ".stamp")
         have = st.models().get(model)

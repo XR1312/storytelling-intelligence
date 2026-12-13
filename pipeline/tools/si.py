@@ -135,7 +135,7 @@ def main():
             S.step_package(st, args.dest, args.out)
         elif args.cmd == "selftest":
             r = S.step_selftest(st, args.game, timeout=args.timeout)
-            print(json.dumps({k: r[k] for k in ("finished", "exit", "seconds", "screenshots", "warnings", "errors")}, ensure_ascii=False))
+            print(json.dumps({k: r[k] for k in ("menu", "finished", "exit", "seconds", "screenshots", "warnings", "errors") if k in r}, ensure_ascii=False))
             for s in r.get("sheets", []):
                 print("sheet", s)
             return 0 if r["finished"] and not r["errors"] else 1

@@ -5,6 +5,8 @@ Run headless:
     blender --background --factory-startup --python rebind.py -- --inspect <model.glb|.fbx> <out_dir>
 
 What it does ("重新绑定到标准骨架"):
+  0. a model WITHOUT a rig (one dense mesh from a 3D generator, a sculpt ...) is reduced to the triangle budget and gets a
+     simple rig first: see autorig.py (it has to stand in a T- or A-pose)
   1. imports the standard skeleton (FBX exported from the template project) and the character with its own rig
   2. matches the character's bones to the standard ones by name (hips/spine/upperarm.l/LeftArm/mixamorig:... -> pelvis/spine_0x/upperarm_l ...)
   3. PROPORTIONAL FIT: builds the standard skeleton again with the same bone names, hierarchy and bone orientations,
@@ -22,7 +24,11 @@ spec.json
    "drop": ["1H_*", "Spellbook*"],     source objects to leave out (wildcards)
    "bones": {"upperarm_l": "Arm_L"},   optional: force a match when the automatic matching fails
    "recolor": [...], "parts": [...],   optional: see RECOLOR and PARTS below
-   "max_tris": 20000}
+   "max_tris": 20000,                  triangle budget (an unrigged model is reduced before it is rigged, others at the end)
+   "max_texture": 2048,                larger textures are scaled down to this edge length
+   "front": "+y", "joints": {...},     unrigged models only: which way the model looks now / joints the auto-rig got wrong
+   "bake": false, "remesh": true}      unrigged models only: keep the UV map and texture of the source / rebuild the surface
+                                       as one closed skin before reducing (models made of pieces stuck into each other)
 
 Conventions: metres, Z up, the character looks along -Y (Blender front view), its left hand is on +X.
 """
@@ -37,6 +43,9 @@ import bmesh
 import bpy
 import numpy as np
 from mathutils import Matrix, Quaternion, Vector
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import autorig  # noqa: E402
 
 SPINE = ["spine_01", "spine_02", "spine_03", "spine_04", "spine_05"]
 NECK = ["neck_01", "neck_02"]
@@ -95,7 +104,7 @@ def classify(objs, drop):
     """-> armature, skinned meshes, rigid attachments [(object, bone name or None)], names left out."""
     arms = [o for o in objs if o.type == "ARMATURE"]
     if not arms:
-        raise RuntimeError("the model has no armature (rig); this tool re-binds rigged characters")
+        raise RuntimeError("the model has no armature (rig)")
     arm = max(arms, key=lambda a: len(a.data.bones))
     skinned, rigid, left = [], [], []
     for o in objs:
@@ -692,6 +701,24 @@ def render(cams, names, prefix):
     return out
 
 
+def rig_pictures(auto, prefix):
+    """Where the auto-rig put the joints: the model see-through, joints and bones in red (front and side)."""
+    J = {k: Vector(v) for k, v in auto["joints"].items()}
+    H = auto["measures"]["height"]
+    marks = autorig.rig_overlay(J, 0.012 * H)
+    cams = setup_preview(H * 1.25)                      # a T-pose is as wide as it is tall
+    for c in cams.values():
+        c.location.z -= 0.065 * H
+    sh = bpy.context.scene.display.shading
+    sh.show_xray, sh.xray_alpha = True, 0.35
+    out = render(cams, ["front", "side"], prefix + "_rig")
+    sh.show_xray = False
+    bpy.data.objects.remove(marks, do_unlink=True)
+    for c in cams.values():
+        bpy.data.objects.remove(c, do_unlink=True)
+    return out
+
+
 def rotate_pose(arm, bone, axis, deg):
     """Rotate a pose bone about an axis given in character space (armature space) through its joint."""
     pb = arm.pose.bones[bone]
@@ -1100,8 +1127,16 @@ def inspect(path, out_dir):
     objs = import_model(path)
     for a in list(bpy.data.actions):
         bpy.data.actions.remove(a)
-    arm, skinned, rigid, left = classify(objs, [])
-    info = {"armature": arm.name, "bones": [b.name for b in arm.data.bones], "skinned": {}, "attachments": {}, "left_out": left, "materials": {}}
+    if not any(o.type == "ARMATURE" for o in objs):
+        arm, rigid, left = None, [], []
+        skinned = [o for o in objs if o.type == "MESH" and o.visible_get()]
+        if not skinned:
+            raise RuntimeError("the model contains no mesh")
+        info = {"armature": None, "bones": [], "skinned": {}, "attachments": {}, "left_out": left, "materials": {},
+                "note": "no rig: rebind reduces and auto-rigs such a model (autorig.py). It has to stand upright in a T- or A-pose."}
+    else:
+        arm, skinned, rigid, left = classify(objs, [])
+        info = {"armature": arm.name, "bones": [b.name for b in arm.data.bones], "skinned": {}, "attachments": {}, "left_out": left, "materials": {}}
     for o in skinned:
         info["skinned"][o.name] = {"verts": len(o.data.vertices), "tris": sum(len(p.vertices) - 2 for p in o.data.polygons),
                                    "shape_keys": [k.name for k in o.data.shape_keys.key_blocks] if o.data.shape_keys else []}
@@ -1117,12 +1152,18 @@ def inspect(path, out_dir):
                     e["palette"] = palette(img)
                     save_image(img, os.path.join(out_dir, re.sub(r"[^A-Za-z0-9_]", "_", img.name) + ".png"))
                 info["materials"][m.name] = e
-    try:
-        slots, spine, neck, direct = match_bones(arm, set(), {})
-        info["matched"] = {"slots": slots, "spine": spine, "neck": neck}
-    except RuntimeError as e:
-        info["match_error"] = str(e)
-    pts = world_verts(skinned)
+    if arm is not None:
+        try:
+            slots, spine, neck, direct = match_bones(arm, set(), {})
+            info["matched"] = {"slots": slots, "spine": spine, "neck": neck}
+        except RuntimeError as e:
+            info["match_error"] = str(e)
+    pts = []
+    for o in skinned:                                   # dense scans have a million vertices: a sample is enough to measure
+        co = autorig.coords(o.data)
+        co = co[:: max(1, len(co) // 100000)]
+        M = o.matrix_world
+        pts += [M @ Vector(c) for c in co]
     zs = [p.z for p in pts]
     info["height"] = round(max(zs) - min(zs), 4)
     h = max(zs) - min(zs)
@@ -1158,7 +1199,15 @@ def run(spec, preview=False):
     src_objs = import_model(spec["source"])
     for a in list(bpy.data.actions):
         bpy.data.actions.remove(a)
+    auto = None
+    if not any(o.type == "ARMATURE" for o in src_objs):
+        log("the model has no rig: reducing and auto-rigging it")
+        src_objs, auto = autorig.rig(src_objs, spec, warnings, log)
+        if preview:
+            auto["previews"] = rig_pictures(auto, os.path.join(out_dir, name))
     src, skinned, rigid, left = classify(src_objs, spec.get("drop", []))
+    if auto:
+        left = left + auto.pop("left_out")
     src.animation_data_clear()
     for pb in src.pose.bones:
         pb.matrix_basis = Matrix.Identity(4)
@@ -1251,6 +1300,10 @@ def run(spec, preview=False):
         img, col = base_color_source(m)
         e = {"color": [round(float(c), 4) for c in col[:3]], "rough": 0.75, "metal": 0.0}
         if img is not None:
+            big = spec.get("max_texture")
+            if big and img.name not in textures and max(img.size) > big:
+                k2 = float(big) / max(img.size)
+                img.scale(max(1, int(round(img.size[0] * k2))), max(1, int(round(img.size[1] * k2))))
             if spec.get("recolor"):
                 recolor(img, spec["recolor"])
             fn = "T_%s_%s.png" % (name, re.sub(r"[^A-Za-z0-9]", "", img.name.split(".")[0]) or "base")
@@ -1330,6 +1383,8 @@ def run(spec, preview=False):
         "matched": {"slots": slots, "spine": dict(zip(spine, spine_std)), "neck": neck}, "attachments": attached,
         "left_out": left, "morphs": [kb.name for kb in body.data.shape_keys.key_blocks][1:] if body.data.shape_keys else [], "warnings": warnings,
     }
+    if auto:
+        report["autorig"] = auto
     big = {key: v for key, v in offsets.items() if key.split("_")[0] in ("thigh", "upperarm", "head", "foot") and v > 0.08 * height}
     if big:
         warnings.append("some joints had to move far to fit the standard skeleton (cm): %s — check the preview" % big)
@@ -1338,7 +1393,7 @@ def run(spec, preview=False):
         if not textures:
             bpy.context.scene.display.shading.color_type = "MATERIAL"
         cams = setup_preview(full_h * 0.01, textured=bool(textures))
-        report["previews"] = render(cams, ["front", "side", "back"], os.path.join(out_dir, name))
+        report["previews"] = (auto or {}).get("previews", []) + render(cams, ["front", "side", "back"], os.path.join(out_dir, name))
         for bone, axis, deg in TEST_POSE:
             rotate_pose(arm, bone, Vector(axis), deg)
         report["previews"] += render(cams, ["q"], os.path.join(out_dir, name + "_pose"))

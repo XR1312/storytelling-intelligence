@@ -80,6 +80,7 @@ python si.py status   <故事目录>                 看每一步做到哪了
 | `tools/silib/ue.py` `uemcp.py` | Unreal 编辑器的 MCP 客户端 |
 | `tools/blender/sibl.py` `run_scene.py` | 场景建模工具包（在 Blender 里运行） |
 | `tools/blender/rebind.py` | 人物改造与重绑定（在 Blender 里运行） |
+| `tools/blender/autorig.py` | 没有骨骼的人物模型：减面、找关节、建骨骼、自动蒙皮（由 `rebind.py` 调用） |
 | `tools/ue/si_editor.py` `si_level.py` | 在 Unreal 编辑器的 Python 里运行：建材质、摆放演员、搭关卡 |
 
 ## 6. 一个故事目录里有什么

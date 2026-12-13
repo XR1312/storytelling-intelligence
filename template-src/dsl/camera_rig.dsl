@@ -211,6 +211,7 @@
 ; ---------------------------------------------------------------- framing
 (fn `ComputeGoal`
   (params (Dt :type Float))
+  (locals (Dir :type "Vector Structure") (Stop :type Float) (Stop0 :type Float) (Near :type Float) (Tries :type Integer) (bTight :type Boolean))
   (`self.EvalMove` Dt)
   (bind _scale (`self.SubjectScale`))
   (bind _raw (`self.AimOf` (`self.Subject`) (`self.AimBone`) (`self.AimZ`) (`self.StdHeight`)))
@@ -303,7 +304,29 @@
         (set `self.GoalRot` (`KismetMathLibrary.FindLookAtRotation` (`self.GoalLoc`) (`self.FocusPt`)))
         (else
           (bind (_h1 _h2 _h3 _h4 _hloc) (`GameplayStatics.BreakHitResult` _hit))
-          (set `self.GoalLoc` (+ _hloc (* (`KismetMathLibrary.Normal` (- (`self.FocusPt`) (`self.GoalLoc`)) 0.0001) 14.0)))))
+          (set `local.Dir` (`KismetMathLibrary.Normal` (- (`self.GoalLoc`) (`self.FocusPt`)) 0.0001))
+          (set `local.Stop` (`KismetMathLibrary.FMax` (- (`KismetMathLibrary.Vector_Distance` (`self.FocusPt`) _hloc) 14.0) 10.0))
+          ; ... with elbow room: a line of sight also threads between the boards of a bookshelf or the bars of a
+          ; fence, and a camera that follows it ends up INSIDE the furniture. So the spot is tested with a ball of
+          ; 20 cm, and while the ball touches something the camera comes a step closer to the subject. When no step
+          ; frees the ball (the view skims a table top all the way), the first spot stands: closer would only be worse
+          (set `local.Stop0` (`local.Stop`))
+          (set `local.Near` (`KismetMathLibrary.FMin` (* 45.0 _scale) (* (`local.Stop`) 0.5)))
+          (set `local.Tries` 0)
+          (set `local.bTight` true)
+          (while (`local.bTight`)
+            (bind (_hit2 _blocked2) (`KismetSystemLibrary.SphereTraceSingle` (+ (`self.FocusPt`) (* (`local.Dir`) (`local.Stop`)))
+                                      (+ (`self.FocusPt`) (* (`local.Dir`) (- (`local.Stop`) 1.0))) 20.0
+                                      "TraceTypeQuery2" false (`|MakeArray` (`self.Subject`) (`self.Other`)) "None" true))
+            (if _blocked2
+              (if (and (< (`local.Tries`) 30) (> (- (`local.Stop`) 12.0) (`local.Near`)))
+                (set `local.Stop` (- (`local.Stop`) 12.0))
+                (set `local.Tries` (+ (`local.Tries`) 1))
+                (else
+                  (set `local.Stop` (`local.Stop0`))
+                  (set `local.bTight` false)))
+              (else (set `local.bTight` false))))
+          (set `self.GoalLoc` (+ (`self.FocusPt`) (* (`local.Dir`) (`local.Stop`))))))
       ; ... and the lens widens by as much as the camera came closer, so the picture still shows what the script
       ; asked for (a medium shot in a small room stays a medium shot instead of becoming a shot of a nose)
       (set `self.GoalFOV` (`KismetMathLibrary.FClamp`

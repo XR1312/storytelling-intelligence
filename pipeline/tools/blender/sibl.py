@@ -1048,6 +1048,7 @@ def export_prop(pid, objs, out_dir, pivot=None, yaw=0.0, collide=True, mesh=None
     origin = pivot (default: centre of the footprint on the ground). Several props can share one mesh (`mesh=`).
     props: prompt="查看", examine="...", light=(r, g, b, intensity, radius[, on]), hidden=True, open_angle=90 ..."""
     name = mesh or ("SM_" + pid)
+    bpy.context.view_layer.update()                  # world matrices of freshly made parts are stale until then
     xs = [(o.matrix_world @ Vector(c)) for o in objs if o.type == "MESH" for c in o.bound_box]
     lo = Vector((min(v.x for v in xs), min(v.y for v in xs), min(v.z for v in xs)))
     hi = Vector((max(v.x for v in xs), max(v.y for v in xs), max(v.z for v in xs)))

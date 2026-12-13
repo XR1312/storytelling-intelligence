@@ -179,7 +179,7 @@ S.export_set("SM_RentalNotes", S.one_sided(note, toward=(0, 0, 1.4)), out, colli
 # ----------------------------------------------------------------------------- lights, markers
 S.light("ceiling_lamp", (0, 0, Z + H - 0.3), color=(1.0, 0.9, 0.74), intensity=9.0, radius=7.0, shadows=True)
 
-S.marker("m_bed", (-1.05, -0.2), face=(-2.1, 0.55), kind="spawn")        # just got up, looking at the alarm clock
+S.marker("m_bed", (-1.05, -0.2), face=(0.6, 0.0), kind="spawn")          # just got up, facing the room: the title screen and the first line show the face
 S.marker("m_mid", (0.3, 0.2), face=(0.3, -2.0))
 S.marker("m_door", (1.75, 1.12), face=(2.5, 1.12))
 S.marker("m_desk", (1.18, -1.05), face=(PHX, PHY))                      # reading the phone (standing beside the camera's line, not in it)

@@ -1,6 +1,6 @@
 """Assemble the release package under dist/ (no build sources: see docs/release-README.md, "这个包里没有什么").
 
-    python tools/make_dist.py [--version 1.0.0] [--zip] [--no-tools] [--no-stories] [--no-demos]
+    python tools/make_dist.py [--version 1.0.0] [--zip] [--no-tools] [--no-stories] [--no-demos] [--with-assets]
 
 Inputs (all produced by the pipeline before this script runs):
     .cache/export/SI_Template                  the storytelling template project   (si export of the template map)
@@ -22,6 +22,7 @@ SKIP_DIRS = {"__pycache__", ".git", "Saved", "Intermediate", "DerivedDataCache",
 SKIP_EXT = {".pyc", ".pdb", ".log"}
 STORED = {".pak", ".ucas", ".utoc", ".png", ".jpg", ".mp3", ".ogg", ".exe", ".dll", ".bk2", ".mp4"}   # already compressed
 STORY_FILES = ("story.txt", "design.md", "settings.json", "story.json")
+LOGO = "si-square.svg"
 
 
 def copy_tree(src, dst, skip_dirs=SKIP_DIRS, skip_ext=SKIP_EXT):
@@ -70,6 +71,8 @@ def main():
     ap.add_argument("--no-tools", action="store_true", help="leave pipeline/tools out (the tool list docs/tools.md stays)")
     ap.add_argument("--no-stories", action="store_true", help="leave the example story workspaces out")
     ap.add_argument("--no-demos", action="store_true", help="leave the packaged games out (a small package for reading)")
+    ap.add_argument("--with-assets", action="store_true",
+                    help="also copy stories/<id>/assets (source models the author supplied). Only when their licence allows passing them on")
     a = ap.parse_args()
 
     template = os.path.join(ROOT, ".cache", "export", "SI_Template")
@@ -98,9 +101,17 @@ def main():
         report.append((label, n, size))
         print("%-34s %6d files %9.1f MB" % (label, n, size / 1048576.0))
 
-    shutil.copy2(os.path.join(ROOT, "docs", "release-README.md"), os.path.join(dest, "README.md"))
+    with open(os.path.join(ROOT, "docs", "release-README.md"), encoding="utf-8") as f:
+        readme = f.read()
+    logo = os.path.join(ROOT, "docs", "brand", LOGO)
+    if os.path.exists(logo):                    # the project mark on top of the README, when the repository has one
+        os.makedirs(os.path.join(dest, "docs", "brand"))
+        shutil.copy2(logo, os.path.join(dest, "docs", "brand", LOGO))
+        readme = '<h1 align="center">\n  <img src="docs/brand/%s" alt="Storytelling Intelligence" width="256">\n</h1>\n\n' % LOGO + readme
+    with open(os.path.join(dest, "README.md"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(readme)
     shutil.copy2(os.path.join(ROOT, "LICENSE"), os.path.join(dest, "LICENSE"))
-    os.makedirs(os.path.join(dest, "docs"))
+    os.makedirs(os.path.join(dest, "docs"), exist_ok=True)
     for f in ("人的价值.md", "展位指南.md"):
         shutil.copy2(os.path.join(ROOT, "docs", f), os.path.join(dest, "docs", f))
 
@@ -116,6 +127,7 @@ def main():
 
     if not a.no_stories:
         n = size = 0
+        held = []                               # author-supplied source files that stay at home
         for sdir, sid, _, _ in sts:
             out = os.path.join(dest, "stories", sid)
             os.makedirs(out)
@@ -124,11 +136,17 @@ def main():
                     shutil.copy2(os.path.join(sdir, f), os.path.join(out, f))
                     n += 1
                     size += os.path.getsize(os.path.join(sdir, f))
-            for sub in ("scenes", "characters"):
+            for sub in ("scenes", "characters") + (("assets",) if a.with_assets else ()):
                 if os.path.isdir(os.path.join(sdir, sub)):
                     x, y = copy_tree(os.path.join(sdir, sub), os.path.join(out, sub))
                     n, size = n + x, size + y
+            adir = os.path.join(sdir, "assets")
+            if os.path.isdir(adir) and not a.with_assets:
+                fs = [os.path.join(r, f) for r, _, ff in os.walk(adir) for f in ff]
+                held.append("stories/%s/assets (%d files, %.0f MB)" % (sid, len(fs), sum(os.path.getsize(p) for p in fs) / 1048576.0))
         add("stories/ (example workspaces)", n, size)
+        if held:
+            print("  not copied: %s - source models the author supplied; --with-assets adds them once their licence allows it" % ", ".join(held))
 
     if not a.no_demos:
         for _, sid, title, project in sts:

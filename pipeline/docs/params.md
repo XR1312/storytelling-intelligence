@@ -23,7 +23,8 @@
 | 渲染分辨率比例 | 100% | 75% | 第 10 步：`r.ScreenPercentage` |
 
 说明：
-- 区间的下限不是硬限制。两个示例的人物在 4 000~5 500 面（KayKit 低模风格），属于 pc 档的下沿，也满足 mobile 档。
+- 区间的下限不是硬限制。两个示例里取自模型库的人物在 4 000~5 500 面（KayKit 低模风格），属于 pc 档的下沿，也满足 mobile 档；
+  示例二的主角用的是作者自备的模型，减面后约 3.5 万面（pc 档）；mobile 档的 8 000 面只在 Blender 里验证过减面和绑定（手指、五官完好），没有进游戏试。
 - mobile 档目前只做到“按手机的预算建模和设置渲染”，打包目标仍是 Windows；出安卓包需要另装 Android SDK/NDK，不在本项目范围内。
 
 ## 2. 人物规格 `stories/<id>/characters/<model>.json`
@@ -32,10 +33,12 @@
 |---|---|
 | `source` | 模型来源。`lib:kaykit/Mage` = 模型库里的现成模型（`character_library.json`）；也可以是本地 `.glb/.fbx` 路径（包括 AI 生成的模型） |
 | `height` | 目标身高（米）。重绑定后整体缩放到这个高度 |
+| `max_tris` / `max_texture` | 三角面上限 / 贴图边长上限。不写时取画质档的值（`quality.json`）。没有骨骼的模型在绑定之前就减到这个面数 |
+| `front` / `joints` | 只用于没有骨骼的模型：模型现在的朝向（`"-y"` `"+y"` `"-x"` `"+x"`，默认自动判断）；手工指定自动绑定找错的关节（米，角色面朝 -Y、左手在 +X、脚底为 0） |
+| `remesh` / `bake` | 只用于没有骨骼的模型，默认都是 `true`：减面时重建表面（设为 `false` 则只做塌陷式减面）；把原贴图烘焙到新 UV 上（设为 `false` 则保留原 UV 和贴图） |
 | `drop` | 要删掉的部件（通配符），如武器、帽子、披风 |
 | `recolor` | 按色相区间改色：`{"hue": [225, 275], "sat": [0.2, 1], "to": [色相, 饱和度倍数, 明度倍数]}` |
 | `parts` | 用 Blender 脚本加的小部件（按人物自己的头身尺寸生成，绑定到一根骨骼上）：`hat_dongpo` 东坡巾、`hat_futou` 幞头、`hair_bun` 发髻、`hair` 头发、`beard` 胡子、`sash` 腰带、`cap` 大檐帽、`glasses` 眼镜、`tie` 领带、`badge` 工牌、`frog_eyes` 蛙眼、`blush` 腮红、`bib` 围兜、`bottle` 奶瓶 |
-| `max_tris` | 可选：覆盖档位的人物面数上限 |
 | `name` | 导入 Unreal 后的资产名（`SK_xxx`） |
 
 重绑定得到的量体数据写在 `params/models.json`（胶囊体、步幅、头部位置、头顶符号高度），镜头和动画靠它适配不同比例的人物：
@@ -52,7 +55,7 @@
 
 模板的“标准骨架”是 Unreal 小白人骨架 `SK_Mannequin`（UE5 Manny/Quinn，含 `root`、`pelvis`、`spine_01..05`、`clavicle/upperarm/lowerarm/hand`、
 `thigh/calf/foot/ball`、`neck_01..02`、`head` 及手指）。第 6 步把下载的模型重新绑定到这副骨架上（`pipeline/tools/blender/rebind.py`）：
-对齐姿势（T/A-pose）→ 按骨骼名和位置把原骨架的权重转移到标准骨骼 → 缩放到目标身高 → 导出 FBX → 导入时指定 `SK_Mannequin`。
+（没有骨骼的模型先减面并自动绑定一副普通骨骼，`autorig.py`）→ 对齐姿势（T/A-pose）→ 按骨骼名和位置把原骨架的权重转移到标准骨骼 → 缩放到目标身高 → 导出 FBX → 导入时指定 `SK_Mannequin`。
 所以模板里的全部动作（走、跑、转身、20 个手势）不用重做就能用在任何重绑定过的人物上。
 
 ## 4. 基本动作 `gestures.json`

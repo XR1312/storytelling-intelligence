@@ -266,6 +266,13 @@
    "radius": 220
   },
   {
+   "type": "Move",
+   "actor": "guide",
+   "target": "m_bells_guide",
+   "run": true,
+   "note": "the guide may still be on the way when the traveler arrives: be on the mark before turning and talking"
+  },
+  {
    "type": "Face",
    "actor": "guide",
    "target": "traveler"

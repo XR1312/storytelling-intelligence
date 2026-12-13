@@ -17,6 +17,7 @@ Stories refer to a character model by that name ("model": "npc_basic").
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -127,7 +128,7 @@ def rebind(spec, preview=True):
     return run_blender([path] + (["--preview"] if preview else []))
 
 
-def import_character(ed, report, folder, name=None, skeleton=SKEL, master=MASTER):
+def import_character(ed, report, folder, name=None, skeleton=SKEL, master=MASTER, log=None):
     """FBX + textures of a re-bound character -> skeletal mesh asset on the standard skeleton. -> model entry"""
     name = name or report["name"]
     src = os.path.dirname(report["fbx"])
@@ -159,6 +160,15 @@ def import_character(ed, report, folder, name=None, skeleton=SKEL, master=MASTER
     h = 2.0 * r["extent"][2]
     if not (0.5 * report["full_height_cm"] < h < 2.0 * report["full_height_cm"]):
         raise RuntimeError("%s is %.1f cm tall after import, expected about %.1f: unit conversion failed" % (mesh, h, report["full_height_cm"]))
+    # what an earlier version of this character left behind (other source model, other parts) and nothing uses any more
+    keep = ["%s/Materials/MI_%s_%s" % (folder, name, re.sub(r"[^A-Za-z0-9_]", "_", sl)) for sl in mats] + list(tex_assets.values())
+    try:
+        gone = ed.py_json("E.prune_character", {"name": name, "folder": folder, "keep": keep})
+        if gone and log:
+            log("removed %d unused assets of an earlier %s: %s" % (len(gone), name, ", ".join(g.split("/")[-1] for g in gone)))
+    except Exception as e:      # tidying up must never fail a build
+        if log:
+            log("  WARN could not remove unused assets of %s: %s" % (name, e))
     entry = {"mesh": mesh}
     for k in ("capsule_half", "capsule_radius", "stride", "head_offset", "chin_z", "head_size", "body_top", "emote_z", "height_cm"):
         entry[k] = report[k]
@@ -199,7 +209,7 @@ def build(spec, folder, models_path=None, ed=None, do_import=True, preview=True,
     log("re-bound %s: %d tris, height %.0f cm (%.0f with attachments), stride %.2f" % (rep["name"], rep["tris"], rep["height_cm"], rep["full_height_cm"], rep["stride"]))
     if not do_import:
         return rep, None
-    entry = import_character(ed, rep, folder, spec["name"])
+    entry = import_character(ed, rep, folder, spec["name"], log=log)
     register(model, entry, models_path)
     log("imported", entry["mesh"], "as model", repr(model))
     return rep, entry

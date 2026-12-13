@@ -35,7 +35,7 @@
   {"type": "Interact", "target": "rack", "prompt": "解衣", "objective": "到衣架前，解衣就寝"},
   {"type": "SFX", "sound": "Swish", "actor": "rack"},
   {"type": "Show", "actor": "robe"},
-  {"type": "Narrate", "text": "解衣欲睡。", "actor": "sushi", "shot": "FS", "az": 40},
+  {"type": "Narrate", "text": "解衣欲睡。", "shot": "CAM", "cam": "cam_rack", "fixed": true},
   {"type": "Interact", "target": "candle", "prompt": "吹灭蜡烛", "objective": "吹灭书案上的蜡烛"},
   {"type": "SFX", "sound": "Whoosh", "actor": "candle", "volume": 0.5},
   {"type": "Event", "actor": "candle", "event": "off"},

@@ -89,7 +89,7 @@ S.preview(os.path.join(out, "preview_1.png"), cam=(6, -7, 5), target=(0, 0, 1))
 | 函数 | 说明 |
 |---|---|
 | `export_set(name, parts, out, collide=True)` | 静态布景，合并成一个网格（碰撞 = 自身三角面）。远景、天空里的东西用 `collide=False` |
-| `export_prop(id, parts, out, pivot=None, yaw=0, collide=True, mesh=None, **props)` | 道具：故事用 `id` 点名（交互/显示/隐藏/开门/亮灯）。`mesh=` 让多个道具共用一个网格。常用 `props`：`prompt="查看"` 交互提示；`interact=False` 不可交互；`hidden=True` 开场隐藏；`open_angle=90` 可开合（配 `pivot` 作门轴）；`light=(r, g, b, 强度, 半径[, 开场是否亮])` 自带一盏灯；`radius=2.0` 交互距离；`sound="Door"` |
+| `export_prop(id, parts, out, pivot=None, yaw=0, collide=True, mesh=None, **props)` | 道具：故事用 `id` 点名（交互/显示/隐藏/开门/亮灯）。`pivot` 是道具的原点，默认取占地范围的中心、落在地面上：目标指引的标记、按键提示的距离（`radius`）、自带的灯（`light_z`）都从这个点算起，所以它必须在道具上。`mesh=` 让多个道具共用一个网格。常用 `props`：`prompt="查看"` 交互提示；`interact=False` 不可交互；`hidden=True` 开场隐藏；`open_angle=90` 可开合（配 `pivot` 作门轴）；`light=(r, g, b, 强度, 半径[, 开场是否亮])` 自带一盏灯；`radius=2.0` 交互距离；`sound="Door"` |
 | `marker(id, loc, face=(x, y) 或 yaw, kind="marker")` | 站位。`kind="spawn"` 玩家出生点；`kind="camera"` 机位：`face=(x, y, z)` 看向哪里，`fov=` 水平视角 |
 | `light(id, loc, color, intensity, radius, kind="point"|"spot", face, cone, shadows, on)` | 灯（动态光）。强度单位坎德拉：蜡烛≈1，灯笼≈8，强灯≈60 |
 | `text3d(id, text, loc, size, face, color, font="title"|"body"|"fun"|"display", depth, vertical, glow, back=False)` | **场景里的字**（匾额、招牌、标语）。在 Unreal 里用 Text 3D 生成。只从正面可见；`back=True` 时背面也可见 |

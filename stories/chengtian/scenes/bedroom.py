@@ -167,6 +167,7 @@ S.marker("cam_room", (-3.3, -2.5, 2.3), face=(1.2, 1.5, 0.75), kind="camera", fo
 S.marker("cam_menu", (-3.3, -2.5, 1.9), face=(-1.15, 0.87, 0.8), kind="camera", fov=74)        # title screen: Su Shi on the right third, the menu in the middle
 S.marker("cam_moonlight", (-2.3, 2.3, 2.3), face=(1.2, -1.3, 0.0), kind="camera", fov=70)
 S.marker("cam_door", (0.2, -1.9, 1.3), face=(3.6, 0.8, 0.9), kind="camera", fov=58)
+S.marker("cam_rack", (1.6, -1.6, 1.5), face=(-0.7, 2.3, 0.9), kind="camera", fov=50)         # the robe on the rack, seen from inside the room
 
 # the charcoal keeps a little red glow when the candle is out, so the room never goes black
 S.light("brazier_glow", (-0.9, 0.35, Z + 0.4), color=(1.0, 0.42, 0.18), intensity=0.7, radius=3.6, shadows=False)

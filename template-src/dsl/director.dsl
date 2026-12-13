@@ -384,6 +384,10 @@
 (event `EnterCutscene`
   (if (not (`self.bCutscene`))
     (set `self.bCutscene` true)
+    ; the autopilot lets go when a player would: a walk towards a Reach mark must not carry on into the cutscene
+    ; (the characters would be framed where they stood when the shot began, not where they end up)
+    (if (`self.bAutoPilot`)
+      (`/Game/SI/Characters/BP_SI_Character.SI_StopMove` :`self` (`self.Player`)))
     (`/Game/SI/Characters/BP_SI_Player.SI_SetControl` false :`self` (`self.Player`))
     (`/Game/SI/UI/WBP_SI_HUD.SetPrompt` "" false :`self` (`self.HUD`))))
 

@@ -558,5 +558,24 @@ def finish_character(p):
             "extent": [b.box_extent.x, b.box_extent.y, b.box_extent.z], "origin": [b.origin.x, b.origin.y, b.origin.z], "morphs": morphs}
 
 
+def prune_character(p):
+    """A character that was built again from another source leaves the materials and textures of its earlier version
+    behind. Remove those: assets named MI_<name>_* / T_<name>_* in the character's folders that are not in `keep` and
+    that nothing refers to any more.  p = {name, folder, keep: [asset paths]} -> removed paths"""
+    reg = unreal.AssetRegistryHelpers.get_asset_registry()
+    keep = set(p.get("keep", []))
+    gone = []
+    for sub, prefix in (("Materials", "MI_%s_" % p["name"]), ("Textures", "T_%s_" % p["name"])):
+        for a in reg.get_assets_by_path("%s/%s" % (p["folder"], sub), recursive=False):
+            path = str(a.package_name)
+            if not path.split("/")[-1].startswith(prefix) or path in keep:
+                continue
+            refs = [str(r) for r in reg.get_referencers(a.package_name, unreal.AssetRegistryDependencyOptions())]
+            if all(r in gone for r in refs):
+                if unreal.EditorAssetLibrary.delete_asset(path):
+                    gone.append(path)
+    return gone
+
+
 def j(obj):
     return json.dumps(obj, ensure_ascii=False)
