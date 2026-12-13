@@ -73,8 +73,9 @@ python tools/make_dist.py --zip                          # 组装发行包到 di
 
 ## 素材与许可
 
-代码与文档以 MIT 许可发布（见 `LICENSE`）。人物底模来自 KayKit Character Pack: Adventurers（Kay Lousberg，CC0 1.0）；
-示例二主角“奶蛙”的模型由作者提供（`stories/naiwa/assets/`）。[相关信息](stories/naiwa/assets/README.md)
-字体为霞鹜文楷、马善政毛笔楷书、站酷快乐体、得意黑（SIL OFL 1.1）；配音由 edge-tts 合成；音乐与音效由脚本合成；
-场景与道具由 Blender 脚本建模。标准骨架与基本动作来自 Unreal Engine 自带的第三人称模板，受 Epic 的许可约束，只能随 Unreal 项目分发。
-《奶蛙下班记》的故事是为本项目写的，公司与情节均为虚构。
+* 代码与文档以 MIT 许可发布（见 `LICENSE`）。人物底模来自 KayKit Character Pack: Adventurers（Kay Lousberg，CC0 1.0）
+* 示例二主角“奶蛙”的模型由作者提供（`stories/naiwa/assets/`）[相关信息](stories/naiwa/assets/README.md)
+* 字体为霞鹜文楷、马善政毛笔楷书、站酷快乐体、得意黑（SIL OFL 1.1）；配音由 edge-tts 合成；音乐与音效由脚本合成
+* 场景与道具由 Blender 脚本建模
+* 标准骨架与基本动作来自 Unreal Engine 自带的第三人称模板，受 Epic 的许可约束，只能随 Unreal 项目分发
+* 《奶蛙下班记》的故事是为本项目写的，公司与情节均为虚构
