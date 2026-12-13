@@ -1,0 +1,24 @@
+{
+ "note": "建模质量档位（流程第 1 步由用户选择）。tris 为三角面数；range 是合理区间（低于下限通常说明模型缺细节，高于上限会被自动减面）。顶点数约为三角面数的 0.5~0.7 倍。",
+ "default": "pc",
+ "tiers": {
+  "pc": {
+   "label": "适合电脑（高质量建模）",
+   "character": {"tris_range": [3000, 40000], "max_tris": 40000, "verts_range": [2000, 26000], "texture": 2048, "bones_max_influences": 4},
+   "prop": {"tris_range": [100, 12000], "max_tris": 12000, "texture": 1024},
+   "set": {"max_tris": 150000, "note": "一个场景里所有静态布景合并后的上限"},
+   "segments": 1.0,
+   "scene_total_tris": 400000,
+   "render": {"gi": "lumen", "clouds": true, "shadows": "virtual", "dynamic_lights_max": 12, "screen_percentage": 100}
+  },
+  "mobile": {
+   "label": "适合手机（一般质量建模）",
+   "character": {"tris_range": [1500, 8000], "max_tris": 8000, "verts_range": [1000, 5500], "texture": 1024, "bones_max_influences": 4},
+   "prop": {"tris_range": [60, 3000], "max_tris": 3000, "texture": 512},
+   "set": {"max_tris": 40000},
+   "segments": 0.6,
+   "scene_total_tris": 100000,
+   "render": {"gi": "none", "clouds": false, "shadows": "cascaded", "dynamic_lights_max": 4, "screen_percentage": 75}
+  }
+ }
+}

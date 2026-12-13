@@ -1,0 +1,516 @@
+{
+ "id": "showcase",
+ "title": "故事叙述模板",
+ "subtitle": "Storytelling Intelligence · 模板导览",
+ "intro": "把一段故事文本，\n变成可以走进去的 RPG 剧情。",
+ "credits": "对话 · 镜头 · 动作 · 表情 · 光照 · 交互 · 解谜\n全部由台本驱动",
+ "player": "traveler",
+ "narrator": {
+  "voice": "zh-CN-YunyangNeural"
+ },
+ "characters": [
+  {
+   "id": "traveler",
+   "name": "旅人",
+   "voice": "zh-CN-YunxiNeural",
+   "model": "mannequin_manny",
+   "at": "m_start"
+  },
+  {
+   "id": "guide",
+   "name": "向导",
+   "voice": "zh-CN-XiaoxiaoNeural",
+   "model": "npc_basic",
+   "at": "m_guide"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "template",
+   "name": "模板展示场",
+   "mood": "day_clear"
+  }
+ ],
+ "puzzles": [
+  {
+   "id": "pz_lanterns",
+   "kind": "Sequence",
+   "at": "m_lanterns",
+   "props": {
+    "steps": [
+     "lantern_1",
+     "lantern_2",
+     "lantern_3"
+    ],
+    "ordered": false,
+    "step_event": "on",
+    "reset_event": "off",
+    "prompt": "点灯",
+    "progress_text": "已点亮 {n} / {m}"
+   }
+  },
+  {
+   "id": "pz_bells",
+   "kind": "Sequence",
+   "at": "m_bells",
+   "props": {
+    "steps": [
+     "bell_small",
+     "bell_mid",
+     "bell_big"
+    ],
+    "ordered": true,
+    "step_event": "shake",
+    "reset_event": "None",
+    "prompt": "敲钟",
+    "wrong_text": "顺序不对：从小到大。",
+    "progress_text": "铛—— {n} / {m}"
+   }
+  },
+  {
+   "id": "pz_chest",
+   "kind": "Code",
+   "at": "m_chest",
+   "props": {
+    "answer": "334",
+    "charset": "0123456789",
+    "title": "木箱的密码锁",
+    "hint": "石灯几盏？铜钟几口？亭柱几根？",
+    "wrong_text": "锁没有开，再数一数。"
+   }
+  },
+  {
+   "id": "pz_tablet",
+   "kind": "Order",
+   "at": "m_tablet",
+   "props": {
+    "items": [
+     "庭下如积水空明，",
+     "水中藻、荇交横，",
+     "盖竹柏影也。"
+    ],
+    "title": "石碑上的句子",
+    "hint": "把被打乱的句子按原文顺序点选",
+    "joiner": ""
+   }
+  }
+ ],
+ "beats": [
+  {
+   "type": "Scene",
+   "scene": "template",
+   "place": {
+    "traveler": "m_start",
+    "guide": "m_guide"
+   },
+   "mood": "day_clear",
+   "shot": {
+    "shot": "EST",
+    "actor": "traveler",
+    "move": "OrbitL",
+    "time": 7
+   },
+   "title": "故事叙述模板",
+   "sub": "一段文本，一出可以走进去的戏",
+   "bgm": "ancient_calm",
+   "amb": "Birds"
+  },
+  {
+   "type": "Say",
+   "actor": "guide",
+   "to": "traveler",
+   "text": "欢迎来到故事叙述模板。我是向导。",
+   "shot": "MCU",
+   "gesture": "wave",
+   "expr": "happy"
+  },
+  {
+   "type": "Say",
+   "actor": "traveler",
+   "to": "guide",
+   "text": "这里的一切，都是从一段故事文本生成的？",
+   "shot": "OTS",
+   "expr": "confused"
+  },
+  {
+   "type": "Say",
+   "actor": "guide",
+   "to": "traveler",
+   "text": "对话、镜头、动作、表情、灯光，全都写在台本里。",
+   "shot": "OTS",
+   "gesture": "talk"
+  },
+  {
+   "type": "Narrate",
+   "text": "台本不是幻灯片：观众要自己走、自己看、自己动手。",
+   "actor": "traveler",
+   "target": "guide",
+   "shot": "TWO",
+   "move": "PushIn",
+   "time": 5
+  },
+  {
+   "type": "Choice",
+   "text": "先看哪一样？",
+   "options": [
+    {
+     "text": "石灯：光照与昼夜",
+     "goto": "lanterns"
+    },
+    {
+     "text": "铜钟：顺序谜题",
+     "goto": "bells"
+    }
+   ],
+   "flag": "first",
+   "auto": 1
+  },
+  {
+   "id": "lanterns",
+   "type": "Say",
+   "actor": "guide",
+   "to": "traveler",
+   "text": "那就先点灯。到石灯那边去。",
+   "shot": "MS",
+   "gesture": "point"
+  },
+  {
+   "type": "Mood",
+   "mood": "dusk",
+   "time": 4
+  },
+  {
+   "type": "Reach",
+   "target": "m_lanterns",
+   "objective": "走到石灯前"
+  },
+  {
+   "type": "Narrate",
+   "text": "天色暗了下来。",
+   "actor": "traveler",
+   "shot": "HIGH",
+   "move": "CraneUp",
+   "time": 4
+  },
+  {
+   "type": "Puzzle",
+   "target": "pz_lanterns",
+   "objective": "点亮三盏石灯"
+  },
+  {
+   "type": "Mood",
+   "mood": "night_moon",
+   "time": 3
+  },
+  {
+   "type": "BGM",
+   "sound": "Night",
+   "layer": "amb"
+  },
+  {
+   "type": "BGM",
+   "sound": "moonlit",
+   "fade": 3
+  },
+  {
+   "type": "Emote",
+   "actor": "traveler",
+   "emote": "star"
+  },
+  {
+   "type": "Move",
+   "actor": "guide",
+   "target": "m_center",
+   "wait": false
+  },
+  {
+   "type": "Say",
+   "actor": "guide",
+   "to": "traveler",
+   "text": "灯亮了。昼夜和天气，随台本切换。",
+   "shot": "WS",
+   "gesture": "cheer",
+   "expr": "proud"
+  },
+  {
+   "type": "SetFlag",
+   "flag": "lanterns",
+   "value": 1
+  },
+  {
+   "type": "Branch",
+   "flag": "bells",
+   "equals": 1,
+   "target": "chest"
+  },
+  {
+   "id": "bells",
+   "type": "Say",
+   "actor": "guide",
+   "to": "traveler",
+   "text": "铜钟在东边。跟我来。",
+   "shot": "MCU",
+   "gesture": "point"
+  },
+  {
+   "type": "Move",
+   "actor": "guide",
+   "target": "m_bells_guide",
+   "run": true,
+   "wait": false
+  },
+  {
+   "type": "Reach",
+   "target": "m_bells",
+   "objective": "跟着向导去铜钟那里",
+   "radius": 220
+  },
+  {
+   "type": "Face",
+   "actor": "guide",
+   "target": "traveler"
+  },
+  {
+   "type": "Say",
+   "actor": "guide",
+   "to": "traveler",
+   "text": "三口钟，按从小到大的顺序敲。",
+   "shot": "MCU",
+   "gesture": "talk"
+  },
+  {
+   "type": "Puzzle",
+   "target": "pz_bells",
+   "objective": "从小到大，依次敲响三口钟"
+  },
+  {
+   "type": "Say",
+   "actor": "traveler",
+   "to": "guide",
+   "text": "原来顺序错了要重来。",
+   "shot": "MCU",
+   "expr": "awkward",
+   "gesture": "scratch"
+  },
+  {
+   "type": "Move",
+   "actor": "guide",
+   "target": "m_center",
+   "run": true,
+   "note": "away from the bell frames: the next line is shot in the open"
+  },
+  {
+   "type": "Face",
+   "actor": "guide",
+   "target": "traveler"
+  },
+  {
+   "type": "SetFlag",
+   "flag": "bells",
+   "value": 1
+  },
+  {
+   "type": "Branch",
+   "flag": "lanterns",
+   "equals": 1,
+   "not": true,
+   "target": "lanterns"
+  },
+  {
+   "id": "chest",
+   "type": "Say",
+   "actor": "guide",
+   "to": "traveler",
+   "text": "西边有只木箱，密码就藏在你刚才看到的东西里。",
+   "shot": "MCU",
+   "gesture": "think"
+  },
+  {
+   "type": "Interact",
+   "target": "chest",
+   "prompt": "打开箱子",
+   "objective": "去看看那只木箱"
+  },
+  {
+   "type": "Puzzle",
+   "target": "pz_chest",
+   "objective": "解开木箱的密码锁"
+  },
+  {
+   "type": "SFX",
+   "sound": "Chest",
+   "actor": "chest"
+  },
+  {
+   "type": "Give",
+   "text": "一块通行令牌",
+   "item": "token"
+  },
+  {
+   "type": "Gesture",
+   "actor": "traveler",
+   "gesture": "pickup"
+  },
+  {
+   "type": "Say",
+   "actor": "traveler",
+   "text": "三盏灯，三口钟，四根亭柱。",
+   "shot": "LOW",
+   "expr": "idea"
+  },
+  {
+   "type": "Interact",
+   "target": "tablet",
+   "prompt": "查看石碑",
+   "objective": "石碑上好像刻着字"
+  },
+  {
+   "type": "Puzzle",
+   "target": "pz_tablet",
+   "objective": "把石碑上的句子排回原样"
+  },
+  {
+   "type": "SFX",
+   "sound": "Stone",
+   "actor": "tablet"
+  },
+  {
+   "type": "Narrate",
+   "text": "庭下如积水空明，水中藻、荇交横，盖竹柏影也。",
+   "actor": "traveler",
+   "shot": "SIDE",
+   "move": "TruckR",
+   "time": 6
+  },
+  {
+   "type": "Event",
+   "actor": "gate_left",
+   "event": "open"
+  },
+  {
+   "type": "Event",
+   "actor": "gate_right",
+   "event": "open"
+  },
+  {
+   "type": "Shot",
+   "shot": "CAM",
+   "cam": "cam_gate",
+   "actor": "traveler",
+   "duration": 3.0
+  },
+  {
+   "type": "Mood",
+   "mood": "golden_hour",
+   "time": 5
+  },
+  {
+   "type": "BGM",
+   "sound": "Birds",
+   "layer": "amb"
+  },
+  {
+   "type": "BGM",
+   "sound": "warm",
+   "fade": 3
+  },
+  {
+   "type": "Teleport",
+   "actor": "guide",
+   "target": "m_guide_pav"
+  },
+  {
+   "type": "Show",
+   "actor": "gift"
+  },
+  {
+   "type": "Reach",
+   "target": "m_pavilion",
+   "objective": "门开了。去亭子里找向导"
+  },
+  {
+   "type": "LookAt",
+   "actor": "guide",
+   "target": "traveler"
+  },
+  {
+   "type": "Say",
+   "actor": "guide",
+   "to": "traveler",
+   "text": "你已经试过了交互、解谜和分支。",
+   "shot": "MCU",
+   "gesture": "clap",
+   "expr": "happy"
+  },
+  {
+   "type": "Say",
+   "actor": "guide",
+   "to": "traveler",
+   "text": "这份小礼物送给你。",
+   "shot": "MCU",
+   "gesture": "give"
+  },
+  {
+   "type": "Interact",
+   "target": "gift",
+   "prompt": "收下礼物",
+   "waypoint": false
+  },
+  {
+   "type": "Hide",
+   "actor": "gift"
+  },
+  {
+   "type": "Toast",
+   "text": "获得 · 向导的礼物"
+  },
+  {
+   "type": "Expression",
+   "actor": "traveler",
+   "expr": "love"
+  },
+  {
+   "type": "Say",
+   "actor": "traveler",
+   "to": "guide",
+   "text": "谢谢。接下来呢？",
+   "shot": "OTS",
+   "gesture": "nod"
+  },
+  {
+   "type": "Say",
+   "actor": "guide",
+   "to": "traveler",
+   "text": "接下来，把你自己的故事交给它。",
+   "shot": "CU",
+   "expr": "happy"
+  },
+  {
+   "type": "Shot",
+   "shot": "SIDE",
+   "actor": "guide",
+   "target": "traveler",
+   "move": "PullOut",
+   "time": 5
+  },
+  {
+   "type": "Gesture",
+   "actor": "guide",
+   "gesture": "bow",
+   "wait": true
+  },
+  {
+   "type": "Wait",
+   "duration": 1.2
+  },
+  {
+   "type": "Fade",
+   "to": 1,
+   "duration": 1.5
+  },
+  {
+   "type": "End"
+  }
+ ],
+ "menu_bgm": "ancient_calm"
+}

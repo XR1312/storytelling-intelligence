@@ -1,0 +1,9 @@
+{
+ "model": "juan",
+ "name": "SK_JuanGe",
+ "source": "lib:kaykit/Mage",
+ "height": 1.36,
+ "drop": ["1H_*", "2H_*", "Spellbook*", "Mage_Hat", "Mage_Cape"],
+ "recolor": [{"hue": [225, 275], "sat": [0.2, 1.0], "to": [208, 0.38, 1.9]}],
+ "parts": [{"kind": "glasses"}, {"kind": "badge"}]
+}

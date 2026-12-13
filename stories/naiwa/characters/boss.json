@@ -1,0 +1,8 @@
+{
+ "model": "boss",
+ "name": "SK_BingZong",
+ "source": "lib:kaykit/Barbarian",
+ "height": 1.5,
+ "drop": ["1H_*", "2H_*", "Barbarian_Cape", "Barbarian_Hat", "Barbarian_Round_Shield", "Mug"],
+ "parts": [{"kind": "tie"}, {"kind": "glasses", "round": true}]
+}

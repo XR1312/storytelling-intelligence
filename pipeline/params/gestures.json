@@ -1,0 +1,102 @@
+{
+ "wave": {
+  "说明": "挥手打招呼/告别",
+  "seconds": 2.25,
+  "upper_body": true
+ },
+ "shrug": {
+  "说明": "摊手耸肩（无奈、不知道）",
+  "seconds": 1.85,
+  "upper_body": true
+ },
+ "nod": {
+  "说明": "点头",
+  "seconds": 1.25,
+  "upper_body": true
+ },
+ "shake": {
+  "说明": "摇头",
+  "seconds": 1.5,
+  "upper_body": true
+ },
+ "bow": {
+  "说明": "鞠躬",
+  "seconds": 2.2,
+  "upper_body": true
+ },
+ "cup_hands": {
+  "说明": "拱手作揖（古风行礼）",
+  "seconds": 3.1,
+  "upper_body": true
+ },
+ "point": {
+  "说明": "抬手指向前方",
+  "seconds": 1.95,
+  "upper_body": true
+ },
+ "think": {
+  "说明": "托腮思考",
+  "seconds": 3.0,
+  "upper_body": true
+ },
+ "cheer": {
+  "说明": "举双手欢呼",
+  "seconds": 1.9,
+  "upper_body": true
+ },
+ "clap": {
+  "说明": "鼓掌",
+  "seconds": 2.1,
+  "upper_body": true
+ },
+ "talk": {
+  "说明": "说话时的手势",
+  "seconds": 2.3,
+  "upper_body": true
+ },
+ "sigh": {
+  "说明": "叹气垂肩",
+  "seconds": 2.6,
+  "upper_body": true
+ },
+ "no": {
+  "说明": "摆手拒绝",
+  "seconds": 2.0,
+  "upper_body": true
+ },
+ "scratch": {
+  "说明": "挠头（尴尬）",
+  "seconds": 2.3,
+  "upper_body": true
+ },
+ "hands_hips": {
+  "说明": "叉腰",
+  "seconds": 2.8,
+  "upper_body": true
+ },
+ "pickup": {
+  "说明": "俯身伸手（拾取/操作）",
+  "seconds": 1.6,
+  "upper_body": true
+ },
+ "give": {
+  "说明": "伸手递出/邀请",
+  "seconds": 2.1,
+  "upper_body": true
+ },
+ "surprise": {
+  "说明": "吃惊后仰抬手",
+  "seconds": 1.5,
+  "upper_body": true
+ },
+ "laugh": {
+  "说明": "捧腹大笑",
+  "seconds": 2.15,
+  "upper_body": true
+ },
+ "angry": {
+  "说明": "握拳生气",
+  "seconds": 2.0,
+  "upper_body": true
+ }
+}

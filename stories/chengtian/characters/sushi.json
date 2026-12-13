@@ -1,0 +1,9 @@
+{
+ "model": "sushi",
+ "name": "SK_SuShi",
+ "source": "lib:kaykit/Mage",
+ "height": 1.38,
+ "drop": ["1H_*", "2H_*", "Spellbook*", "Mage_Hat", "Mage_Cape"],
+ "recolor": [{"hue": [225, 275], "sat": [0.2, 1.0], "to": [205, 0.42, 1.75]}],
+ "parts": [{"kind": "hat_dongpo"}, {"kind": "beard", "length": 0.26}, {"kind": "sash", "color": [0.2, 0.25, 0.42]}]
+}

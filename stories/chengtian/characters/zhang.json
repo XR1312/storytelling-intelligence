@@ -1,0 +1,9 @@
+{
+ "model": "zhang",
+ "name": "SK_ZhangHuaimin",
+ "source": "lib:kaykit/Mage",
+ "height": 1.32,
+ "drop": ["1H_*", "2H_*", "Spellbook*", "Mage_Hat", "Mage_Cape"],
+ "recolor": [{"hue": [225, 275], "sat": [0.2, 1.0], "to": [150, 0.9, 1.05]}],
+ "parts": [{"kind": "hat_futou", "wings": 0.36}, {"kind": "beard", "goatee": false}, {"kind": "sash", "color": [0.1, 0.1, 0.12]}]
+}

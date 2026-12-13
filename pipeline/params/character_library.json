@@ -1,0 +1,25 @@
+{
+ "note": "流程第 6 步“从网上模型库下载现成的人物建模”用到的模型库索引。只收录许可清晰、可直接下载、带骨架的模型；用 `si.py fetch <库>/<模型>` 下载到 .cache/dl，再由角色规格（characters/*.json）的 source 字段引用（\"lib:kaykit/Mage\"）。新增模型库时在这里登记：名称、许可、下载地址。",
+ "libraries": {
+  "kaykit": {
+   "title": "KayKit Character Pack : Adventurers (Kay Lousberg)",
+   "license": "CC0 1.0",
+   "homepage": "https://kaylousberg.itch.io/kaykit-adventurers",
+   "style": "Q 版低模，约 2.3 头身，自带 41 骨骼骨架（T 姿势），一张渐变色图集贴图；适合换色、加服饰部件",
+   "base_url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Characters/gltf/",
+   "license_url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/LICENSE.txt",
+   "models": {
+    "Mage": {"file": "Mage.glb", "look": "黑发男性，长袍、腰带、靴子；自带巫师帽、斗篷、法杖、书（可去掉）", "robe_hue": [225, 275]},
+    "Knight": {"file": "Knight.glb", "look": "全身板甲，自带头盔、披风、剑盾"},
+    "Barbarian": {"file": "Barbarian.glb", "look": "大胡子壮汉，皮甲，自带熊头帽、披风、斧"},
+    "Rogue": {"file": "Rogue.glb", "look": "棕色长发女性，绿色短衣，自带披风、弩、匕首", "robe_hue": [130, 175]},
+    "Rogue_Hooded": {"file": "Rogue_Hooded.glb", "look": "同 Rogue，戴兜帽", "robe_hue": [130, 175]}
+   }
+  }
+ },
+ "other_sources": [
+  {"name": "Quaternius (quaternius.com)", "license": "CC0", "note": "大量带骨架的低模角色，需手动下载 zip"},
+  {"name": "Mixamo (mixamo.com)", "license": "Adobe 免费许可（需登录）", "note": "骨骼名 mixamorig:*，重绑定工具可自动匹配"},
+  {"name": "Poly Pizza (poly.pizza)", "license": "各模型标注（多为 CC0 / CC-BY）", "note": "注意 CC-BY 需署名"}
+ ]
+}

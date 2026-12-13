@@ -1,0 +1,44 @@
+{
+ "model": "guard",
+ "name": "SK_BaoAn",
+ "source": "lib:kaykit/Knight",
+ "height": 1.44,
+ "drop": [
+  "1H_*",
+  "2H_*",
+  "*Shield",
+  "Knight_Cape",
+  "Knight_Helmet"
+ ],
+ "recolor": [
+  {
+   "sat": [
+    0.0,
+    0.14
+   ],
+   "val": [
+    0.2,
+    1.0
+   ],
+   "to": [
+    222,
+    9.0,
+    0.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "kind": "cap"
+  },
+  {
+   "kind": "beard",
+   "color": [
+    0.93,
+    0.93,
+    0.91
+   ],
+   "length": 0.11
+  }
+ ]
+}

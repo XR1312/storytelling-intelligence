@@ -1,0 +1,28 @@
+{
+ "provider": "edge-tts",
+ "note": "角色配音表。台本里每个角色写 voice（必填）、rate（语速，如 -8% / +10%）、pitch（音高，如 -6Hz / +20Hz）。同一故事里不同角色尽量用不同音色；音色不够时用 pitch / rate 区分。",
+ "voices": {
+  "zh-CN-XiaoxiaoNeural": {"gender": "female", "style": "温暖亲切；年轻女性、温柔的旁白"},
+  "zh-CN-XiaoyiNeural": {"gender": "female", "style": "活泼；少女、女童、卡通角色"},
+  "zh-CN-YunjianNeural": {"gender": "male", "style": "浑厚有激情；中年男性、豪迈的文人武将、解说"},
+  "zh-CN-YunxiNeural": {"gender": "male", "style": "阳光开朗；青年男性、主角"},
+  "zh-CN-YunxiaNeural": {"gender": "male", "style": "可爱；男童、吉祥物、卡通小动物"},
+  "zh-CN-YunyangNeural": {"gender": "male", "style": "沉稳专业；旁白、新闻腔、领导讲话"},
+  "zh-CN-liaoning-XiaobeiNeural": {"gender": "female", "style": "东北话，幽默；喜剧配角"},
+  "zh-CN-shaanxi-XiaoniNeural": {"gender": "female", "style": "陕西话，爽朗；喜剧配角"},
+  "zh-TW-HsiaoChenNeural": {"gender": "female", "style": "台湾腔，亲切"},
+  "zh-TW-HsiaoYuNeural": {"gender": "female", "style": "台湾腔，柔和"},
+  "zh-TW-YunJheNeural": {"gender": "male", "style": "台湾腔，温和的青年男性"},
+  "zh-HK-HiuGaaiNeural": {"gender": "female", "style": "粤语"},
+  "zh-HK-HiuMaanNeural": {"gender": "female", "style": "粤语"},
+  "zh-HK-WanLungNeural": {"gender": "male", "style": "粤语"}
+ },
+ "tuning": {
+  "elder": {"rate": "-10%", "pitch": "-8Hz"},
+  "middle_aged": {"rate": "-4%", "pitch": "-4Hz"},
+  "child": {"rate": "+6%", "pitch": "+18Hz"},
+  "mascot": {"rate": "+8%", "pitch": "+30Hz"},
+  "solemn_narration": {"rate": "-12%", "pitch": "-2Hz"}
+ },
+ "defaults": {"narrator": "zh-CN-YunyangNeural", "male": "zh-CN-YunxiNeural", "female": "zh-CN-XiaoxiaoNeural"}
+}

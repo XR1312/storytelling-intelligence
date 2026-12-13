@@ -1,0 +1,40 @@
+{
+ "mannequin_manny": {
+  "capsule_half": 90.0,
+  "capsule_radius": 34.0,
+  "stride": 1.0,
+  "head_offset": 0.0,
+  "chin_z": 0.0,
+  "head_size": 0.0,
+  "body_top": 0.0,
+  "emote_z": 0.0,
+  "height_cm": 180.0,
+  "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple"
+ },
+ "mannequin_quinn": {
+  "capsule_half": 90.0,
+  "capsule_radius": 34.0,
+  "stride": 1.0,
+  "head_offset": 0.0,
+  "chin_z": 0.0,
+  "head_size": 0.0,
+  "body_top": 0.0,
+  "emote_z": 0.0,
+  "height_cm": 180.0,
+  "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple"
+ },
+ "npc_basic": {
+  "mesh": "/Game/SI/Characters/NPC/SK_SI_NPC",
+  "capsule_half": 67.5,
+  "capsule_radius": 29.1,
+  "stride": 0.341,
+  "head_offset": 19.3,
+  "chin_z": 65.4,
+  "head_size": 69.6,
+  "body_top": 166.4,
+  "emote_z": 178.4,
+  "height_cm": 135.0,
+  "morphs": [],
+  "tris": 4509
+ }
+}
