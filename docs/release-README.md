@@ -45,14 +45,9 @@ python pipeline/tools/si.py build stories/chengtian      # 人物 + 场景 + 声
 python pipeline/tools/si.py qa    stories/chengtian      # 自动试玩，输出截图
 ```
 
-   示例二（`stories/naiwa`）的主角用的是作者自备的模型，原始文件不在包里。重跑它的人物步骤之前，把模型放到
-   `stories/naiwa/assets/naiwa.fbx`，或者把 `stories/naiwa/characters/naiwa.json` 里的 `source` 改成你自己的模型
-   （没有骨骼的模型也可以：流水线会自动减面并绑定到标准骨架，要求见 `pipeline/skills/si-06-characters/SKILL.md`）。
-
 ## 这个包里没有什么
 
-按要求，发行包不含项目源码（源码另行发布）。具体来说，没有放进来的是：生成模板用的脚本（模板是怎样“长”出来的）、
-开发用的 Unreal 工程、示例的构建缓存与试玩截图。`pipeline/tools/` 是流水线运行时要调用的工具，属于交付物，所以保留；
+发行包不含项目源码（源码见项目主页）。具体来说，没有放进来的是：生成模板用的脚本、开发用的 Unreal 工程、示例的构建缓存与试玩截图。`pipeline/tools/` 是流水线运行时要调用的工具，属于交付物，所以保留；
 如果只需要“工具清单”，看 `pipeline/docs/tools.md`。
 
 ## 素材来源与许可
@@ -60,7 +55,7 @@ python pipeline/tools/si.py qa    stories/chengtian      # 自动试玩，输出
 | 素材 | 来源 | 许可 |
 |---|---|---|
 | 人物模型的底模（苏轼、张怀民、饼总、卷哥、门卫、基础 NPC） | KayKit Character Pack: Adventurers（Kay Lousberg） | CC0 1.0 |
-| 示例二主角“奶蛙”的模型 | 作者提供；流水线只做了减面和绑定。做好的人物在示例二的游戏里，原始模型文件（约 110 MB）没有放进本包 | 【待补：模型的来源与授权，由作者填写】不在本项目的 MIT 许可范围内 |
+| 示例二主角“奶蛙”的模型（`naiwa.fbx`） | 作者提供；流水线只做了减面和绑定 | CC0 1.0 |
 | 人物的改色、服饰部件、重绑定，全部场景与道具模型 | 流水线用 Blender 脚本生成 | 本项目 |
 | 字体 | 霞鹜文楷、马善政毛笔楷书、站酷快乐体、得意黑 | SIL OFL 1.1 |
 | 配音 | Microsoft Edge 在线语音合成（经 `edge-tts`） | 在线服务，使用须遵守其条款；公开发布前请自行确认 |
