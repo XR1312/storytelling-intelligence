@@ -21,8 +21,8 @@
 ## 项目海报
 
 <p align="center">
-  <a href="poster/王新锐-Storytelling%20Intelligence.png">
-    <img src="poster/王新锐-Storytelling%20Intelligence.png" alt="Storytelling Intelligence 项目海报，介绍游戏剧情制作流程与两个可玩示例" width="640">
+  <a href="poster/SI-poster.png">
+    <img src="poster/SI-poster.png" alt="Storytelling Intelligence 项目海报，介绍游戏剧情制作流程与两个可玩示例" width="640">
   </a>
 </p>
 
