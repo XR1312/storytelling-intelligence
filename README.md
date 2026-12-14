@@ -18,6 +18,14 @@
 
 两个示例各自的故事原文、设定稿、台本、场景建模脚本和人物规格都在 `stories/` 里——它们就是流水线每一步的真实产物。
 
+## 项目海报
+
+<p align="center">
+  <a href="poster/王新锐-Storytelling%20Intelligence.png">
+    <img src="poster/王新锐-Storytelling%20Intelligence.png" alt="Storytelling Intelligence 项目海报，介绍游戏剧情制作流程与两个可玩示例" width="640">
+  </a>
+</p>
+
 ## 十步流水线
 
 每一步是一个 skill（`pipeline/skills/`），总流程是 `si-storytelling`，也可以用 workflow 脚本一次跑完（`pipeline/workflows/`）。
@@ -46,6 +54,7 @@
 | `docs/` | 《人的价值》（这个项目里人做了什么）、《展位指南》（展示时怎么操作、怎么讲）、发行包的说明、标志 |
 | `tools/make_dist.py` | 组装发行包到 `dist/`（模板项目 + 流水线 + 示例工作区 + 两个打包好的示例） |
 | `promo/` | 宣传片与字幕 |
+| `poster/` | 项目海报 |
 
 ## 怎么用
 

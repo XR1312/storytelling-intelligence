@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1650" viewBox="0 0 1024 1650" role="img" aria-labelledby="title desc">
+<title id="title">Storytelling Intelligence 游戏剧情制作流程</title>
+<desc id="desc">从故事文本到可玩的三维角色扮演游戏。台本确定后，制作音频、场景和角色，在虚幻引擎中搭建关卡和交互。试玩后按反馈修改，验收通过再打包。</desc>
+<g id="flow" aria-label="制作流程">
+<path d="M512 154V179" fill="none" stroke="#685092" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path fill="#685092" d="M500 173h24l-12 18Z"/>
+<path d="M512 334V359" fill="none" stroke="#685092" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path fill="#685092" d="M500 353h24l-12 18Z"/>
+<path d="M512 514V538 M172 550Q172 538 184 538H840Q852 538 852 550" fill="none" stroke="#685092" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M172 547V561" fill="none" stroke="#685092" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path fill="#685092" d="M160 555h24l-12 18Z"/>
+<path d="M512 538V561" fill="none" stroke="#685092" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path fill="#685092" d="M500 555h24l-12 18Z"/>
+<path d="M852 547V561" fill="none" stroke="#685092" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path fill="#685092" d="M840 555h24l-12 18Z"/>
+<path d="M172 833V850Q172 862 184 862H840Q852 862 852 850V833 M512 833V862" fill="none" stroke="#685092" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M512 862V885" fill="none" stroke="#685092" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path fill="#685092" d="M500 879h24l-12 18Z"/>
+<path d="M512 1042V1067" fill="none" stroke="#685092" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path fill="#685092" d="M500 1061h24l-12 18Z"/>
+<path d="M512 1222V1247" fill="none" stroke="#685092" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path fill="#685092" d="M500 1241h24l-12 18Z"/>
+</g>
+<g id="step-01" aria-label="01 输入故事文本。指定玩家角色，选择审阅方式与画质">
+<rect x="123" y="16" width="778" height="134" rx="20" fill="#492271" stroke="none" stroke-width="0"/>
+<text x="167.78" y="100" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="700" font-size="49" fill="#FBC760">01</text>
+<path d="M271 47v72" fill="none" stroke="#AB9ACE" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="303.00" y="73" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="700" font-size="39" fill="#FFFFFF">输入故事文本</text>
+<text x="303.00" y="121" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="400" font-size="30" fill="#FFFFFF">指定玩家角色，选择审阅方式与画质</text>
+</g>
+<g id="step-02" aria-label="02 审阅故事。AI 设计角色和场景，作者补充细节">
+<rect x="123" y="196" width="778" height="134" rx="20" fill="#F6F4FB" stroke="#CBC2E2" stroke-width="2.5"/>
+<text x="167.78" y="280" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="700" font-size="49" fill="#492271">02</text>
+<path d="M271 227v72" fill="none" stroke="#CBB9DF" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="303.00" y="253" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="700" font-size="39" fill="#492271">审阅故事</text>
+<text x="303.00" y="301" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="400" font-size="30" fill="#252E44">AI 设计角色和场景，作者补充细节</text>
+</g>
+<g id="step-03" aria-label="03 编写剧情台本。安排对白、动作、镜头、灯光与交互">
+<rect x="123" y="376" width="778" height="134" rx="20" fill="#F6F4FB" stroke="#CBC2E2" stroke-width="2.5"/>
+<text x="167.78" y="460" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="700" font-size="49" fill="#492271">03</text>
+<path d="M271 407v72" fill="none" stroke="#CBB9DF" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="303.00" y="433" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="700" font-size="39" fill="#492271">编写剧情台本</text>
+<text x="303.00" y="481" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="400" font-size="30" fill="#252E44">安排对白、动作、镜头、灯光与交互</text>
+</g>
+<g id="step-04" aria-label="04 制作音频。合成角色语音，选配背景音乐">
+<rect x="14" y="578" width="316" height="250" rx="20" fill="#FFFFFF" stroke="#C5B8DE" stroke-width="2.5"/>
+<g id="icon-04" aria-label="制作音频">
+<g transform="translate(140 600)">
+<path d="M4 29v9 M14 18v30 M24 10v45 M34 24v16 M44 5v54 M54 21v23 M64 29v9" fill="none" stroke="#1F4E8C" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+<text x="67.08" y="713" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="700" font-size="36" fill="#492271">04  制作音频</text>
+<text x="85.00" y="762" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="400" font-size="29" fill="#252E44">合成角色语音</text>
+<text x="85.00" y="801" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="400" font-size="29" fill="#252E44">选配背景音乐</text>
+</g>
+<g id="step-05" aria-label="05 场景建模。AI 生成三维场景，及可交互物件">
+<rect x="354" y="578" width="316" height="250" rx="20" fill="#FFFFFF" stroke="#C5B8DE" stroke-width="2.5"/>
+<g id="icon-05" aria-label="场景建模">
+<g transform="translate(480 600)">
+<path d="M32 3L59 17V47L32 61L5 47V17Z M5 17L32 32L59 17 M32 32V61 M18 10L46 25" fill="none" stroke="#1F4E8C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+<text x="407.08" y="713" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="700" font-size="36" fill="#492271">05  场景建模</text>
+<text x="406.24" y="762" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="400" font-size="29" fill="#252E44">AI 生成三维场景</text>
+<text x="425.00" y="801" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="400" font-size="29" fill="#252E44">及可交互物件</text>
+</g>
+<g id="step-06" aria-label="06 角色建模。用 Blender 调整外形，按需重新绑定骨骼">
+<rect x="694" y="578" width="316" height="250" rx="20" fill="#FFFFFF" stroke="#C5B8DE" stroke-width="2.5"/>
+<g id="icon-06" aria-label="角色建模">
+<g transform="translate(820 600)">
+<path d="M32 3a13 13 0 1 0 .01 0Z M5 58Q5 36 32 36Q59 36 59 58H5Z M22 38L32 48L42 38 M32 48V57" fill="none" stroke="#1F4E8C" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+<text x="747.08" y="713" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="700" font-size="36" fill="#492271">06  角色建模</text>
+<text x="717.76" y="762" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="400" font-size="29" fill="#252E44">用 Blender 调整外形</text>
+<text x="736.00" y="801" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="400" font-size="29" fill="#252E44">按需重新绑定骨骼</text>
+</g>
+<g id="step-07" aria-label="07 在虚幻引擎中搭建关卡。按模板导入模型，调试动作和光照">
+<rect x="123" y="902" width="778" height="134" rx="20" fill="#F5F8FE" stroke="#B9CEE9" stroke-width="2.5"/>
+<text x="167.78" y="986" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="700" font-size="49" fill="#1F4E8C">07</text>
+<path d="M271 933v72" fill="none" stroke="#AEC4DF" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="303.00" y="959" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="700" font-size="39" fill="#1F4E8C">在虚幻引擎中搭建关卡</text>
+<text x="303.00" y="1007" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="400" font-size="30" fill="#252E44">按模板导入模型，调试动作和光照</text>
+</g>
+<g id="step-08" aria-label="08 实现剧情交互。按台本设置对话、运镜、任务和谜题">
+<rect x="123" y="1082" width="778" height="134" rx="20" fill="#F5F8FE" stroke="#B9CEE9" stroke-width="2.5"/>
+<text x="167.78" y="1166" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="700" font-size="49" fill="#1F4E8C">08</text>
+<path d="M271 1113v72" fill="none" stroke="#AEC4DF" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="303.00" y="1139" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="700" font-size="39" fill="#1F4E8C">实现剧情交互</text>
+<text x="303.00" y="1187" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="400" font-size="30" fill="#252E44">按台本设置对话、运镜、任务和谜题</text>
+</g>
+<g id="step-09" aria-label="09 检查与试玩。AI 自检，开发者试玩并反馈">
+<rect x="123" y="1262" width="778" height="134" rx="20" fill="#F6F4FB" stroke="#CBC2E2" stroke-width="2.5"/>
+<text x="167.78" y="1346" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="700" font-size="49" fill="#492271">09</text>
+<path d="M271 1293v72" fill="none" stroke="#CBB9DF" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="303.00" y="1319" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="700" font-size="39" fill="#492271">检查与试玩</text>
+<text x="303.00" y="1367" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="400" font-size="30" fill="#252E44">AI 自检，开发者试玩并反馈</text>
+</g>
+<g id="review" aria-label="有问题则修改后复测，验收通过后打包">
+<path d="M512 1401V1481 M512 1458H955Q969 1458 969 1444V1343Q969 1329 955 1329H924" fill="none" stroke="#685092" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M906 1329L925 1317V1341Z" fill="#685092"/>
+<text x="686.00" y="1440" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="700" font-size="28" fill="#492271">修改后复测</text>
+<text x="397.00" y="1462" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="700" font-size="28" fill="#1F4E8C">通过</text>
+<path fill="#685092" d="M500 1477h24l-12 18Z"/>
+</g>
+<g id="step-10" aria-label="10 打包发布。导出可运行的 3D 角色扮演游戏">
+<rect x="123" y="1500" width="778" height="134" rx="20" fill="#192B53" stroke="none" stroke-width="0"/>
+<text x="167.78" y="1584" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="700" font-size="49" fill="#FBC760">10</text>
+<path d="M271 1531v72" fill="none" stroke="#AB9ACE" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="303.00" y="1557" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="700" font-size="39" fill="#FFFFFF">打包发布</text>
+<text x="303.00" y="1605" font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="400" font-size="30" fill="#FFFFFF">导出可运行的 3D 角色扮演游戏</text>
+</g>
+</svg>
