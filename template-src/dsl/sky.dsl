@@ -52,11 +52,14 @@
     (`self.ApplyBlend` (`KismetMathLibrary.FInterpEaseInOut` 0.0 1.0 (`KismetMathLibrary.FClamp` (/ (`self.BlendT`) (`KismetMathLibrary.FMax` (`self.BlendDur`) 0.01)) 0.0 1.0) 2.0))
     (if (>= (`self.BlendT`) (`self.BlendDur`))
       (set `self.bBlending` false)))
-  ; the dome and the moon follow the camera so they never show parallax
+  ; the dome and the moon follow the camera so they never show parallax. The camera manager does not exist on the
+  ; first frames (and never in a map the player has not possessed yet): leave the sky and the fill where they are
+  ; instead of reading through a null camera manager, which the blueprint VM reports as a runtime error.
   (bind _cm (`GameplayStatics.GetPlayerCameraManager` 0))
-  (`self.PlaceSky` (`PlayerCameraManager.GetCameraLocation` _cm))
-  ; the character fill always comes from the upper left of whatever camera is live
-  (`SceneComponent.K2_SetWorldRotation` (`KismetMathLibrary.ComposeRotators` (`KismetMathLibrary.MakeRotator` 0.0 -16.0 28.0) (`PlayerCameraManager.GetCameraRotation` _cm)) false false :`self` (`self.Fill`)))
+  (if (`KismetSystemLibrary.IsValid` _cm)
+    (`self.PlaceSky` (`PlayerCameraManager.GetCameraLocation` _cm))
+    ; the character fill always comes from the upper left of whatever camera is live
+    (`SceneComponent.K2_SetWorldRotation` (`KismetMathLibrary.ComposeRotators` (`KismetMathLibrary.MakeRotator` 0.0 -16.0 28.0) (`PlayerCameraManager.GetCameraRotation` _cm)) false false :`self` (`self.Fill`))))
 
 (fn `PlaceSky`
   (params (Center :type "Vector Structure"))
