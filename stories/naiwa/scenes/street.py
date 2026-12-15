@@ -1,6 +1,6 @@
 """《奶蛙下班记》场景三：公司楼下 —— 傍晚六点零五分，天还没黑。
 
-南边是大饼科技的大楼（灯火通明），楼前一片小广场，东侧是门卫亭；往北走到河边步道，
+南边是中正科技的大楼（灯火通明），楼前一片小广场，东侧是门卫亭；往北走到河边步道，
 栏杆外是河，对岸是城市的剪影，太阳正落在河的那一头（golden_hour 时在北偏西 30 度、高 12 度；
 sunset 时在北偏西 15 度、高 4 度）。
 米制，x 向东，y 向北。街面比关卡的地平面高 P = 0.9 m，这样河面可以低于步道。
@@ -199,7 +199,7 @@ scope = [S.cyl("scope_foot", 0.2, 0.05, (TX, TY, P), material="rail", n=12),
 S.export_prop("scope", scope, out, pivot=(TX, TY, P), prompt="看晚霞", radius=2.2)
 
 # ----------------------------------------------------------------------------- lettering
-S.text3d("tower_sign", "大饼科技", (0, SY + 0.12, P + 4.45), size=1.0, face=(0, 0), color=(1.0, 0.55, 0.12), font="display", depth=0.08, glow=1.2)
+S.text3d("tower_sign", "中正科技", (0, SY + 0.12, P + 4.45), size=1.0, face=(0, 0), color=(1.0, 0.55, 0.12), font="display", depth=0.08, glow=1.2)
 S.text3d("led_ticker", "今日自愿加班：全员", (0, SY + 2.62, P + 2.73), size=0.27, face=(0, 0), color=(1.0, 0.16, 0.1), font="display", depth=0.01, glow=1.6)
 S.text3d("booth_sign", "门卫", (GX - 0.93, GY, P + 1.8), size=0.24, face=(0.0, GY), color=(1.0, 1.0, 1.0), font="display", depth=0.01, glow=0.4)
 

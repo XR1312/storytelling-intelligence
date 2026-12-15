@@ -67,7 +67,9 @@ Engine/…                     引擎运行库与必备组件安装器
 
 ## 交付
 
-把 `.cache/pkg/SI_<Id>/Windows/` 整个文件夹复制出去（例如 `dist/<故事名>/`）即可，对方电脑不需要装 Unreal。
+把 `.cache/pkg/SI_<Id>/Windows/` 整个文件夹复制出去即可，对方电脑不需要装 Unreal。组装正式发行包时用
+`tools/make_dist.py`：它会把这个文件夹做成 `dist/demo-<n>-<id>-win64/`（连同启动用的 `.bat` 和一页 `README.txt`），
+和项目包分开打包。
 第一次运行若提示缺少运行库（VCRUNTIME 之类），先运行包里的 `Engine/Extras/Redist/en-us/vc_redist.x64.exe`。
 
 操作说明（标题画面底部也有）：`WASD` 移动　鼠标转视角　`E` 交互　空格/左键 继续对话　`Shift` 跑　`Esc` 暂停。

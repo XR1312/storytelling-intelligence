@@ -1,6 +1,6 @@
-"""《奶蛙下班记》场景二：大饼科技的办公室 —— 早会、周报，和下午六点整。
+"""《奶蛙下班记》场景二：中正科技的办公室 —— 早会、周报，和下午六点整。
 
-一间开放式办公室（13 m x 9 m）：东墙是白板和讲台，饼总站在上面开早会；白板上画着一张又大又圆的饼；
+一间开放式办公室（13 m x 9 m）：东墙是白板和讲台，江杰时站在上面开早会；白板上画着一张又大又圆的饼；
 北墙三扇大窗，窗外是城市，傍晚的太阳从这里斜照进来；中间一排背靠背的工位，同事们趴在桌上；
 西墙是出口：门、门禁打卡机，和一块写着“下班时间 18:00（仅供参考）”的牌子。
 米制，x 向东，y 向北。角色都不高（1.1 ~ 1.5 m），家具按 0.8 的比例做。
@@ -224,7 +224,7 @@ S.text3d("wb_future", "未来", (X1 - 0.07, BY - 0.25, BZ + 0.98), size=0.36, fa
 S.text3d("sign_time", "下班时间 18:00", (X0 + 0.03, -0.72, Z + 1.7), size=0.2, face=(0.0, -0.72), color=(0.10, 0.12, 0.16), font="display", depth=0.006, glow=0.1)
 S.text3d("sign_note", "（仅供参考）", (X0 + 0.03, -0.72, Z + 1.47), size=0.12, face=(0.0, -0.72), color=(0.45, 0.47, 0.50), font="body", depth=0.004, glow=0.1)
 S.text3d("exit_sign", "出口", (X0 + 0.03, -2.6, Z + 2.25), size=0.2, face=(0.0, -2.6), color=(0.2, 0.95, 0.45), font="display", depth=0.01, glow=0.8)
-S.text3d("logo", "大饼科技", (-0.3, Y0 + 0.03, Z + 2.0), size=0.5, face=(-0.3, 0.0), color=(0.93, 0.52, 0.12), font="display", depth=0.03, glow=0.25)
+S.text3d("logo", "中正科技", (-0.3, Y0 + 0.03, Z + 2.0), size=0.5, face=(-0.3, 0.0), color=(0.93, 0.52, 0.12), font="display", depth=0.03, glow=0.25)
 S.text3d("logo_sub", "用画饼改变世界", (-0.6, Y0 + 0.03, Z + 1.48), size=0.17, face=(-0.6, 0.0), color=(0.35, 0.37, 0.42), font="display", depth=0.006, glow=0.1)
 S.text3d("zzz", "Zzz", (DESKS_X[1] + 0.25, YA + 0.5, Z + 1.35), size=0.2, face=(0.2, 3.9), color=(0.55, 0.75, 1.0), font="fun", depth=0.01, glow=0.5)
 
@@ -250,7 +250,7 @@ S.marker("cam_nod", (6.1, 1.6, 1.25), face=(2.0, -0.15, 0.8), kind="camera", fov
 S.marker("cam_sign", (-4.2, -0.9, 1.35), face=(X0, -0.9, 1.5), kind="camera", fov=50)
 S.marker("cam_sleep", (0.2, 3.9, 1.55), face=(-2.9, 1.75, 0.8), kind="camera", fov=50)                # from the window side: the row of sleepers
 
-S.save_layout(out, "office", name="大饼科技", ground={"color": [0.30, 0.31, 0.33], "color2": [0.36, 0.37, 0.39]}, backdrop="none",
+S.save_layout(out, "office", name="中正科技", ground={"color": [0.30, 0.31, 0.33], "color2": [0.36, 0.37, 0.39]}, backdrop="none",
               mood="day_clear", bounds=[X0 - 0.1, Y0 - 0.1, X1 + 0.1, Y1 + 0.1], figure=1.3)
 S.preview(os.path.join(out, "preview_1.png"), cam=(-8.6, -7.6, 4.7), target=(1.5, 0.9, 0.7), lens=22)
 S.preview(os.path.join(out, "preview_2.png"), cam=(9.0, -9.0, 8.0), target=(0, 0, 0.8), lens=30)
