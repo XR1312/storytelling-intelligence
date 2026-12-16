@@ -7,6 +7,10 @@
 **Storytelling Intelligence（SI）**：给它一段故事文字，它产出一个可以走动、对话、选择、解谜的 Unreal Engine 3D 剧情游戏。
 从故事文本到交互式可玩 RPG 剧情，赋能文化传播传承与游戏剧情创作的大众化。
 
+[点击查看纯手搓的 project brief](project_brief_v3.md)
+前往 Release 下载发行包与游戏 demo
+[点击查看宣传物料电子版](docs/print-materials)
+
 <p align="center"><a href="promo/Storytelling-Intelligence.mp4"><img src="promo/cover.jpg" alt="宣传片" width="640"></a></p>
 
 ## 两个示例
