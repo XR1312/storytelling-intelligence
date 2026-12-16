@@ -4,7 +4,7 @@
 
 Writes, under dist/:
     StorytellingIntelligence-<version>/   the project itself: template, pipeline, example workspaces, documents
-    demo-<n>-<id>-win64/                  one folder per demo: the packaged game, its launchers, a short README
+    demo-<n>-<id>-windows-x86_64/                  one folder per demo: the packaged game, its launchers, a short README
 
 The demos ship separately from the project package: someone who only wants to play downloads one demo (~0.6 GB),
 not everything; --zip puts a zip next to each folder.
@@ -66,7 +66,7 @@ def stories():
 
 
 def demo_folder(i, sid):
-    return "demo-%d-%s-win64" % (i, sid)
+    return "demo-%d-%s-windows-x86_64" % (i, sid)
 
 
 def launcher(path, project, extra=""):
