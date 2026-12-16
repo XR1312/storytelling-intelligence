@@ -4,14 +4,14 @@
 
 给它一段故事文字，它产出一个可以走动、对话、选择、解谜的 Unreal Engine 3D 剧情游戏。
 这个发行包含两部分：这条流水线本身（workflow、十个步骤的 skill、工具、参数、模板）和它的两个示例；
-两个示例另外打包成可以双击就玩的 Windows 游戏（`demo-1-chengtian-win64`、`demo-2-naiwa-win64`）。
+两个示例另外打包成可以双击就玩的 Windows 游戏（`demo-1-chengtian-windows-x86_64`、`demo-2-naiwa-windows-x86_64`）。
 
 ## 包里有什么
 
 | 目录 | 内容 |
 |---|---|
-| `demo-1-chengtian-win64/` | 《记承天寺夜游》的 Windows 发行版（苏轼原文 85 字）：解压后双击 `记承天寺夜游.bat`，不需要安装 Unreal |
-| `demo-2-naiwa-win64/` | 《奶蛙下班记》的 Windows 发行版（原创的打工人小故事，虚构）：双击 `奶蛙下班记.bat` |
+| `demo-1-chengtian-windows-x86_64/` | 《记承天寺夜游》的 Windows 发行版（苏轼原文 85 字）：解压后双击 `记承天寺夜游.bat`，不需要安装 Unreal |
+| `demo-2-naiwa-windows-x86_64/` | 《奶蛙下班记》的 Windows 发行版（原创的打工人小故事，虚构）：双击 `奶蛙下班记.bat` |
 | `pipeline/workflows/` | 把十个步骤串起来的 Claude Code workflow 脚本和说明 |
 | `pipeline/skills/` | 每个步骤一个 skill（`si-01-intake` … `si-10-package`），外加总流程 `si-storytelling` |
 | `pipeline/tools/` | 流水线的工具：命令行入口 `si.py`、台本编译器、Blender 建模与骨骼重绑定工具、Unreal 关卡搭建、配音与声音合成、自动试玩、打包 |
@@ -25,7 +25,7 @@
 
 ## 三种用法
 
-**1. 只想玩。** 解压 `demo-1-chengtian-win64` 或 `demo-2-naiwa-win64`，双击里面的 `.bat`（同名 `.exe` 就在同一层）。每个约 6~7 分钟。
+**1. 只想玩。** 解压 `demo-1-chengtian-windows-x86_64` 或 `demo-2-naiwa-windows-x86_64`，双击里面的 `.bat`（同名 `.exe` 就在同一层）。每个约 6~7 分钟。
 带“（自动演示）”的那个会让游戏自己演一遍并循环，适合放在展位上；每个 demo 文件夹里有一页 `README.txt`，写了操作和运行要求。
 需要 64 位 Windows 10/11 和支持 DirectX 12 的独立显卡；如果提示缺少运行库，运行 demo 目录里的
 `Engine/Extras/Redist/en-us/vc_redist.x64.exe`。展位上的操作和讲解见 `docs/展位指南.md`。
