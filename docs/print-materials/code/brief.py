@@ -8,7 +8,7 @@
 #     "pypdf==6.21.4",
 # ]
 # ///
-"""将 project_brief_v3.md 排成横向 A3 单页。运行 uv run leaflet.py 即可。"""
+"""将 project_brief_v3.md 排成 brochure 的横向 A3 项目简介。"""
 
 import argparse
 import os
@@ -29,11 +29,11 @@ from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics as fm
 from reportlab.pdfgen.canvas import Canvas
 
-LEAFLETS = Path(__file__).resolve().parent.parent
-SOURCE = LEAFLETS / "source" / "project_brief_v3.md"
-OUTPUT = LEAFLETS / "project_brief_v3_A3.pdf"
-COVER = LEAFLETS.parents[2] / "promo/cover.jpg"
-POSTER = LEAFLETS.parent / "poster/SI-poster.pptx"
+PRINT_MATERIALS = Path(__file__).resolve().parents[1]
+SOURCE = PRINT_MATERIALS / "source" / "project_brief_v3.md"
+OUTPUT = PRINT_MATERIALS / "brochure-project_brief_v3-A3.pdf"
+COVER = PRINT_MATERIALS.parents[1] / "promo/cover.jpg"
+POSTER = PRINT_MATERIALS.parent / "poster/SI-poster.pptx"
 SCREENSHOT = "ppt/media/image12.png"
 
 # 按非空行计数，标题和嵌套说明也占一行。三个分栏分别从 0、13、31 开始。
@@ -499,7 +499,7 @@ def render(pdf, content):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=OUTPUT, help="目标 PDF 路径，默认放在原稿旁")
+    parser.add_argument("--output", type=Path, default=OUTPUT, help="目标 PDF 路径，默认 %(default)s")
     parser.add_argument(
         "--font-dir",
         type=Path,

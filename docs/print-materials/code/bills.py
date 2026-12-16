@@ -27,14 +27,20 @@ from reportlab.lib.units import mm
 from reportlab.pdfgen.canvas import Canvas
 from svglib.svglib import svg2rlg
 
-LEAFLETS = Path(__file__).resolve().parent.parent
-SOURCE = LEAFLETS / "source" / "bills"
-OUTPUT = LEAFLETS / "bills-usage-A3.pdf"
-LOGO = LEAFLETS.parents[1] / "brand" / "si-logo.svg"
+PRINT_MATERIALS = Path(__file__).resolve().parents[1]
+SOURCE = PRINT_MATERIALS / "source" / "bills"
+OUTPUT = PRINT_MATERIALS / "bills-usage-A3.pdf"
+LOGO = PRINT_MATERIALS.parent / "brand" / "si-logo.svg"
 WIDTH, HEIGHT = landscape(A3)
 NAVY, TEAL, GOLD = "#192344", "#096664", "#F5B84B"
 LINE = "#C7D3DC"
-TITLES = ("订阅凭证与模型用量", "API 充值收据")
+TITLES = ("项目开销", "API 充值收据")
+BREAKDOWN = "本项目开销由两部分构成"
+EXPENSES = (
+    ("ChatGPT订阅", "（上图）"),
+    ("Claude API", "（下表与右图，不完全统计）"),
+)
+TABLE_TOP = 177  # 毫米，缩短表格各行以留出两项开销的说明区
 FIELDS = (
     "模型",
     "记录数",
@@ -164,10 +170,48 @@ def block(c, x, y, w, h, color):
     c.rect(x * mm, HEIGHT - (y + h) * mm, w * mm, h * mm, stroke=0, fill=1)
 
 
+def expense_breakdown(c):
+    """在两份订阅凭证和用量表之间，用左大括号并列两项开销。"""
+    mid = 157.5
+    lead_size, item_size, note_size = 17.5, 17, 14.5
+    lead_width = c.stringWidth(BREAKDOWN, "label", lead_size) / mm
+    item_width = max(c.stringWidth(name, "label", item_size) for name, _ in EXPENSES) / mm
+    note_width = max(c.stringWidth(note, "sans", note_size) for _, note in EXPENSES) / mm
+    width = lead_width + 19 + item_width + note_width
+    if width > 204:
+        raise ValueError("开销说明超出左栏宽度。")
+    left = 9 + (210 - width) / 2
+    label(c, BREAKDOWN, left, mid + lead_size * 0.124, lead_size)
+
+    # 弧线连接上下两项，尖端与左侧文字的视觉中心对齐。
+    c.saveState()
+    c.translate((left + lead_width + 6) * mm, HEIGHT - mid * mm)
+    c.scale(mm, mm)
+    brace = c.beginPath()
+    brace.moveTo(7, 12)
+    brace.curveTo(3.5, 12, 3.5, 10, 3.5, 7)
+    brace.lineTo(3.5, 4.5)
+    brace.curveTo(3.5, 1.5, 2.5, 0.5, 0, 0)
+    brace.curveTo(2.5, -0.5, 3.5, -1.5, 3.5, -4.5)
+    brace.lineTo(3.5, -7)
+    brace.curveTo(3.5, -10, 3.5, -12, 7, -12)
+    c.setStrokeColor(HexColor(GOLD))
+    c.setLineWidth(0.95)
+    c.setLineCap(1)
+    c.setLineJoin(1)
+    c.drawPath(brace, stroke=1, fill=0)
+    c.restoreState()
+
+    x = left + lead_width + 19
+    for (name, note), y in zip(EXPENSES, (mid - 6.1, mid + 6.1), strict=True):
+        label(c, name, x, y + item_size * 0.124, item_size, color=TEAL)
+        label(c, note, x + item_width, y + note_size * 0.124, note_size, font="sans")
+
+
 def usage_table(c, values):
-    top = 150
+    top = TABLE_TOP
     for i, (name, value) in enumerate(zip(FIELDS, values, strict=True)):
-        h = 21 if i == 0 else 22 if i == 6 else 19
+        h = 17 if i == 0 else 19 if i == 6 else 15
         foreground, size = NAVY, 17
         if i == 0:
             block(c, 9, top, 210, h, NAVY)
@@ -189,10 +233,11 @@ def usage_table(c, values):
 
 
 def layout(font_dir, bills, values):
-    register_fonts("".join(TITLES + FIELDS) + "发票收据" + values[0], font_dir)
+    captions = BREAKDOWN + "".join(name + note for name, note in EXPENSES)
+    register_fonts("".join(TITLES + FIELDS) + "发票收据" + values[0] + captions, font_dir)
     buf = BytesIO()
     c = Canvas(buf, pagesize=(WIDTH, HEIGHT), initialFontName="label", lang="zh-CN")
-    c.setTitle("Storytelling Intelligence | 订阅凭证、模型用量与 API 充值收据")
+    c.setTitle("Storytelling Intelligence | 项目开销")
     c.setViewerPreference("PrintScaling", "None")
     block(c, 224.4, 9, 0.25, 279, LINE)
     logo = svg2rlg(str(LOGO))
@@ -212,6 +257,7 @@ def layout(font_dir, bills, values):
         if b.date:
             label(c, b.date, b.x + 45, b.y - 3.9, 10.8, font="sans", color="#41586A")
         label(c, b.detail, b.x + b.width - 3, b.y - 3.9, 11.2, right=True, color=TEAL)
+    expense_breakdown(c)
     usage_table(c, values)
     c.showPage()
     c.save()
@@ -276,7 +322,14 @@ def verify(data, bills, values):
             x, y = round(right * 3), round((HEIGHT - bottom) * 3)
             if preview.crop((x - 85, y - 32, x, y)).getextrema()[0] > 170:
                 raise ValueError(f"无法在拼版中看到页码 {b.path.name}")
-        table = text.get_text_bounded(9 * mm, 9 * mm, 219 * mm, HEIGHT - 150 * mm)
+        title = text.get_text_bounded(9 * mm, HEIGHT - 24 * mm, 163 * mm, HEIGHT)
+        if title.strip() != TITLES[0]:
+            raise ValueError("左上角标题与设定不符。")
+        guide = text.get_text_bounded(9 * mm, HEIGHT - TABLE_TOP * mm, 219 * mm, HEIGHT - 140 * mm)
+        for phrase in (BREAKDOWN, *(name + note for name, note in EXPENSES)):
+            if "".join(phrase.split()) not in "".join(guide.split()):
+                raise ValueError(f"开销说明缺少文字：{phrase}")
+        table = text.get_text_bounded(9 * mm, 9 * mm, 219 * mm, HEIGHT - TABLE_TOP * mm)
         expected = "".join(k + v for k, v in zip(FIELDS, values, strict=True))
         if "".join(expected.split()) not in "".join(table.split()):
             raise ValueError("成品中的用量表与工作簿不符。")

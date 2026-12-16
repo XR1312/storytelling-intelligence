@@ -21,8 +21,8 @@
 ## 项目海报
 
 <p align="center">
-  <a href="docs/print-materials/poster/SI-poster.png">
-    <img src="docs/print-materials/poster/SI-poster.png" alt="Storytelling Intelligence 项目海报，介绍游戏剧情制作流程与两个可玩示例" width="640">
+  <a href="docs/poster/SI-poster.png">
+    <img src="docs/poster/SI-poster.png" alt="Storytelling Intelligence 项目海报，介绍游戏剧情制作流程与两个可玩示例" width="640">
   </a>
 </p>
 
@@ -52,7 +52,8 @@
 | `UE_Third_Person/` | 创作用的 Unreal Engine 5.9 工程，模板在 `Content/SI`，两个示例在 `Content/Stories` |
 | `stories/` | 两个示例的故事工作区 |
 | `docs/` | 《人的价值》（这个项目里人做了什么）、《展位指南》（展示时怎么操作、怎么讲）、发行包的说明、标志 |
-| `docs/print-materials/poster/` | 项目海报 |
+| [`docs/poster/`](docs/poster/) | 项目海报与制作素材 |
+| [`docs/print-materials/`](docs/print-materials/) | 三折页、节拍技术海报与[排版脚本](docs/print-materials/code/README.md) |
 | `tools/make_dist.py` | 组装发行包到 `dist/`：一个项目包（模板 + 流水线 + 示例工作区），两个 demo 各单独一个包 |
 | `promo/` | 宣传片与字幕 |
 
